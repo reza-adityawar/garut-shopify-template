@@ -1,38 +1,186 @@
-<section class="mm-container mm-section">
-  <h1 class="mm-section-head__title" style="margin-bottom:32px;">{{ 'cart.general.title' | t }}</h1>
+<section
+  class="mm-container mm-cart-page"
+  data-cart-page-root
+  data-section-id="{{ section.id }}"
+  data-cart-url="{{ routes.cart_url }}"
+>
+  <div class="mm-cart-head">
+    <nav aria-label="Breadcrumb" class="mm-pdp-breadcrumb" style="padding-top:0;padding-bottom:12px;">
+      <ol class="mm-pdp-breadcrumb__list">
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="mm-pdp-breadcrumb__current" aria-current="page">Cart</li>
+      </ol>
+    </nav>
+
+    <div class="mm-cart-head__row">
+      <h1 class="mm-cart-head__title">{{ section.settings.heading | default: 'Your Cart' | escape }}</h1>
+      <span class="mm-cart-head__count" data-cart-page-count>
+        {{ cart.item_count }}
+        {% if cart.item_count == 1 %}item{% else %}items{% endif %}
+      </span>
+    </div>
+  </div>
 
   {%- if cart.empty? -%}
-    <p style="color:var(--color-iron);">{{ 'cart.general.empty' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="mm-btn mm-btn--primary" style="margin-top:20px;">
-      {{ 'cart.general.continue_shopping' | t }}
-    </a>
+    <div class="mm-cart-empty">
+      <p>{{ 'cart.general.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="mm-btn mm-btn--primary">
+        {{ 'cart.general.continue_shopping' | t }}
+      </a>
+    </div>
   {%- else -%}
-    <form action="{{ routes.cart_url }}" method="post">
-      <div style="border-top:1px solid var(--color-ash);">
-        {%- for item in cart.items -%}
-          <div style="display:grid;grid-template-columns:88px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--color-bone);">
-            <img src="{{ item.image | image_url: width: 220 }}" alt="{{ item.title | escape }}" width="88" height="108" loading="lazy" style="width:88px;height:108px;object-fit:cover;border-radius:12px;background:var(--color-bone);">
-            <div>
-              <a href="{{ item.url }}" style="font-weight:500;font-size:16px;">{{ item.product.title }}</a>
-              {%- unless item.product.has_only_default_variant -%}
-                <p style="margin:4px 0 0;font-size:14px;color:var(--color-iron);">{{ item.variant.title }}</p>
-              {%- endunless -%}
-              <p style="margin:8px 0 0;font-size:14px;">{{ item.final_price | money }}</p>
+    <form action="{{ routes.cart_url }}" method="post" data-cart-page-form>
+      <div class="mm-cart-grid">
+        <div class="mm-cart-list">
+          {%- for item in cart.items -%}
+            {%- assign unit_compare = item.variant.compare_at_price -%}
+            {%- assign item_pct = 0 -%}
+            {%- if unit_compare > item.final_price -%}
+              {%- assign diff = unit_compare | minus: item.final_price -%}
+              {%- assign item_pct = diff | times: 100 | divided_by: unit_compare -%}
+            {%- elsif item.original_line_price > item.final_line_price -%}
+              {%- assign diff = item.original_line_price | minus: item.final_line_price -%}
+              {%- assign item_pct = diff | times: 100 | divided_by: item.original_line_price -%}
+            {%- endif -%}
+
+            <div class="mm-cart-row" data-cart-line-row="{{ forloop.index }}">
+              <a href="{{ item.url }}" class="mm-cart-row__media">
+                {%- if item.image != blank -%}
+                  <img
+                    src="{{ item.image | image_url: width: 320 }}"
+                    alt="{{ item.title | escape }}"
+                    width="112"
+                    height="112"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </a>
+
+              <div class="mm-cart-row__content">
+                <div class="mm-cart-row__top">
+                  <div>
+                    <div class="mm-cart-row__title-wrap">
+                      <h2 class="mm-cart-row__title">
+                        <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                      </h2>
+                      {%- if item_pct > 0 -%}
+                        <span class="mm-pill-badge">{{ item_pct }}% off</span>
+                      {%- endif -%}
+                    </div>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="mm-cart-row__variant">{{ item.variant.title | escape }}</p>
+                    {%- endunless -%}
+                  </div>
+
+                  <div class="mm-cart-row__prices">
+                    <p class="mm-cart-row__line-price">{{ item.final_line_price | money }}</p>
+                    {%- if unit_compare > item.final_price -%}
+                      <p class="mm-cart-row__compare">{{ unit_compare | money }} each</p>
+                    {%- elsif item.original_line_price > item.final_line_price -%}
+                      <p class="mm-cart-row__compare">{{ item.original_line_price | money }}</p>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+                <div class="mm-cart-row__actions">
+                  <div class="mm-cart-stepper">
+                    <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                    <button
+                      type="button"
+                      aria-label="Decrease quantity"
+                      data-cart-page-change
+                      data-line="{{ forloop.index }}"
+                      data-quantity="{{ item.quantity | minus: 1 }}"
+                    >
+                      −
+                    </button>
+                    <span>{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      aria-label="Increase quantity"
+                      data-cart-page-change
+                      data-line="{{ forloop.index }}"
+                      data-quantity="{{ item.quantity | plus: 1 }}"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="mm-cart-remove"
+                    data-cart-page-change
+                    data-line="{{ forloop.index }}"
+                    data-quantity="0"
+                  >
+                    {{ 'cart.general.remove' | t }}
+                  </button>
+                </div>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:16px;">
-              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="mm-input" style="width:72px;padding:10px;" aria-label="Quantity">
-              <strong>{{ item.final_line_price | money }}</strong>
+          {%- endfor -%}
+        </div>
+
+        <aside class="mm-cart-summary">
+          <h2 class="mm-cart-summary__title">{{ section.settings.summary_heading | default: 'Order Summary' | escape }}</h2>
+
+          <div class="mm-cart-summary__rows">
+            <div class="mm-cart-summary__row">
+              <span class="mm-cart-summary__row-label">{{ 'cart.general.subtotal' | t }}</span>
+              <span style="font-weight:500;">{{ cart.items_subtotal_price | money }}</span>
+            </div>
+            {%- if cart.total_discount > 0 -%}
+              <div class="mm-cart-summary__row">
+                <span class="mm-cart-summary__row-label">Discounts</span>
+                <span style="font-weight:500;">−{{ cart.total_discount | money }}</span>
+              </div>
+            {%- endif -%}
+            <div class="mm-cart-summary__row">
+              <span class="mm-cart-summary__row-label">Shipping</span>
+              <span style="color:var(--color-iron);">Calculated at checkout</span>
             </div>
           </div>
-        {%- endfor -%}
-      </div>
 
-      <div style="margin-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
-        <button type="submit" name="update" class="mm-btn mm-btn--outline">Update bag</button>
-        <div style="display:flex;align-items:center;gap:20px;">
-          <span style="font-size:18px;font-weight:600;">{{ 'cart.general.subtotal' | t }}: {{ cart.total_price | money }}</span>
-          <button type="submit" name="checkout" class="mm-btn mm-btn--primary">{{ 'cart.general.checkout' | t }}</button>
-        </div>
+          {%- if section.settings.show_discount_box -%}
+            <div class="mm-cart-summary__discount">
+              <label for="mm-cart-discount-code">Discount code</label>
+              <div class="mm-cart-summary__discount-row">
+                <input
+                  id="mm-cart-discount-code"
+                  type="text"
+                  class="mm-input"
+                  placeholder="Enter code"
+                  data-cart-discount-input
+                >
+                <button
+                  type="button"
+                  class="mm-cart-summary__discount-btn"
+                  data-cart-discount-apply
+                >
+                  Apply
+                </button>
+              </div>
+              <p class="mm-cart-summary__feedback" data-cart-discount-feedback hidden></p>
+            </div>
+          {%- endif -%}
+
+          <div class="mm-cart-summary__total">
+            <span class="mm-cart-summary__total-label">Estimated Total</span>
+            <span class="mm-cart-summary__total-val">{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="mm-cart-summary__ctas">
+            <button type="submit" name="checkout" class="mm-btn mm-btn--primary" style="width:100%;">
+              Proceed to Checkout
+            </button>
+            <a href="{{ routes.all_products_collection_url }}" class="mm-cart-summary__continue">
+              {{ 'cart.general.continue_shopping' | t }}
+            </a>
+          </div>
+        </aside>
       </div>
     </form>
   {%- endif -%}
@@ -41,6 +189,25 @@
 {% schema %}
 {
   "name": "Cart Page",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Cart"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "Summary heading",
+      "default": "Order Summary"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_box",
+      "label": "Show discount code field",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

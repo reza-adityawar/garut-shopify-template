@@ -1,66 +1,71 @@
+{%- assign layout_style = section.settings.layout_style | default: 'full_band' -%}
 <section
-  class="mm-prefooter"
-  style="background-color: {{ section.settings.bg_color | default: '#f2f2f2' }};"
+  class="mm-prefooter{% if layout_style == 'contained_card' %} mm-prefooter--card{% endif %}"
+  {% unless layout_style == 'contained_card' %}
+    style="background-color: {{ section.settings.bg_color | default: '#f2f2f2' }};"
+  {% endunless %}
   data-reveal
 >
-  <div class="mm-container mm-prefooter__grid">
-    <div class="mm-prefooter__copy">
-      <h2 class="mm-prefooter__title">
-        {{ section.settings.heading | default: 'Get 15% off your order today.' | escape }}
-      </h2>
-      <p class="mm-prefooter__desc">
-        {{ section.settings.description | default: 'Subscribe and unlock a discount when you make your first purchase.' | escape }}
-      </p>
+  <div class="mm-container">
+    <div class="mm-prefooter__grid">
+      <div class="mm-prefooter__copy">
+        <h2 class="mm-prefooter__title">
+          {{ section.settings.heading | default: 'Get 15% off your order today.' | escape }}
+        </h2>
+        <p class="mm-prefooter__desc">
+          {{ section.settings.description | default: 'Subscribe and unlock a discount when you make your first purchase.' | escape }}
+        </p>
 
-      {%- form 'customer', id: 'mm-prefooter-newsletter', class: 'mm-prefooter__form' -%}
-        <input type="hidden" name="contact[tags]" value="newsletter,prefooter-15">
-        {%- if form.posted_successfully? -%}
-          <p class="mm-form-status">{{ 'general.newsletter.success' | t }}</p>
-        {%- else -%}
-          <label for="mm-prefooter-email" class="sr-only">Email</label>
-          <input
-            id="mm-prefooter-email"
-            type="email"
-            name="contact[email]"
-            class="mm-input"
-            placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
-            required
+        {%- form 'customer', id: 'mm-prefooter-newsletter', class: 'mm-prefooter__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,prefooter-15">
+          {%- if form.posted_successfully? -%}
+            <p class="mm-form-status">{{ 'general.newsletter.success' | t }}</p>
+          {%- else -%}
+            <label for="mm-prefooter-email-{{ section.id }}" class="sr-only">Email</label>
+            <input
+              id="mm-prefooter-email-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="mm-input"
+              placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+              required
+            >
+            <button type="submit" class="mm-btn mm-btn--primary">
+              {{ section.settings.button_label | default: 'Join now' | escape }}
+            </button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <div class="mm-prefooter__media">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.heading | escape }}"
+            width="1200"
+            height="600"
+            loading="lazy"
           >
-          <button type="submit" class="mm-btn mm-btn--primary">
-            {{ section.settings.button_label | default: 'Join now' | escape }}
-          </button>
+        {%- elsif section.settings.image_asset != blank -%}
+          <img
+            src="{{ section.settings.image_asset | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            width="1200"
+            height="364"
+            loading="lazy"
+          >
+        {%- elsif section.settings.fallback_image_url != blank -%}
+          <img
+            src="{{ section.settings.fallback_image_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            width="1200"
+            height="600"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag }}
         {%- endif -%}
-      {%- endform -%}
-    </div>
-
-    <div class="mm-prefooter__media">
-      {%- if section.settings.image != blank -%}
-        <img
-          src="{{ section.settings.image | image_url: width: 1200 }}"
-          alt="{{ section.settings.heading | escape }}"
-          width="1200"
-          height="600"
-          loading="lazy"
-        >
-      {%- elsif section.settings.image_asset != blank -%}
-        <img
-          src="{{ section.settings.image_asset | asset_url }}"
-          alt="{{ section.settings.heading | escape }}"
-          width="1200"
-          height="364"
-          loading="lazy"
-        >
-      {%- elsif section.settings.fallback_image_url != blank -%}
-        <img
-          src="{{ section.settings.fallback_image_url }}"
-          alt="{{ section.settings.heading | escape }}"
-          width="1200"
-          height="600"
-          loading="lazy"
-        >
-      {%- else -%}
-        {{ 'lifestyle-2' | placeholder_svg_tag }}
-      {%- endif -%}
+      </div>
     </div>
   </div>
 </section>
@@ -69,6 +74,16 @@
 {
   "name": "Newsletter Pre-Footer",
   "settings": [
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "default": "full_band",
+      "options": [
+        { "value": "full_band", "label": "Full-width band" },
+        { "value": "contained_card", "label": "Contained studio card" }
+      ]
+    },
     {
       "type": "color",
       "id": "bg_color",

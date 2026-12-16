@@ -1,0 +1,97 @@
+{%- assign limit = section.settings.products_to_show | default: 4 -%}
+
+<section
+  class="mm-container mm-pdp-rec-section"
+  data-product-recommendations
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}"
+>
+  <div class="mm-pdp-rec-inner">
+    <h2 class="mm-pdp-rec-title">{{ section.settings.heading | default: 'You may also like' | escape }}</h2>
+
+    <div class="mm-product-grid" data-rec-grid>
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        {%- for rec_product in recommendations.products limit: limit -%}
+          {% render 'product-card', product: rec_product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign rendered = 0 -%}
+        {%- assign source_collection = section.settings.fallback_collection | default: product.collections.first | default: collections.all -%}
+        {%- if source_collection != blank -%}
+          {%- for item in source_collection.products -%}
+            {%- if item.id != product.id and rendered < limit -%}
+              {% render 'product-card', product: item %}
+              {%- assign rendered = rendered | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if rendered == 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'rec_item' and rendered < limit -%}
+              {%- assign fb_handle = block.settings.title | handleize -%}
+              <div {{ block.shopify_attributes }}>
+                {% render 'product-card',
+                  fallback_title: block.settings.title,
+                  fallback_handle: fb_handle,
+                  fallback_price: block.settings.price,
+                  fallback_compare_price: block.settings.compare_price,
+                  badge_label: block.settings.badge_label,
+                  fallback_image: block.settings.image_url,
+                  fallback_url: block.settings.link
+                %}
+              </div>
+              {%- assign rendered = rendered | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Fallback collection (if empty recommendations)"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 2,
+      "default": 4,
+      "label": "Products to show"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rec_item",
+      "name": "Fallback product",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Camp Stool" },
+        { "type": "text", "id": "price", "label": "Price", "default": "€78.00" },
+        { "type": "text", "id": "compare_price", "label": "Compare-at price" },
+        { "type": "text", "id": "badge_label", "label": "Badge (e.g. 10%)" },
+        { "type": "text", "id": "image_url", "label": "Image URL" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendations"
+    }
+  ]
+}
+{% endschema %}

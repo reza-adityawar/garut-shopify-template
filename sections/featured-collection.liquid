@@ -1,4 +1,4 @@
-<section class="mm-container mm-section" data-reveal>
+<section class="mm-container mm-section{% if section.settings.top_border %} mm-section--top-border{% endif %}" data-reveal>
   <div class="mm-section-head">
     <h2 class="mm-section-head__title">{{ section.settings.heading | default: 'New arrivals' | escape }}</h2>
     {%- if section.settings.cta_label != blank -%}
@@ -7,13 +7,16 @@
         class="mm-btn mm-btn--ghost"
       >
         {{ section.settings.cta_label | escape }}
-        {% render 'icon', name: 'arrow-right' %}
+        {% unless section.settings.hide_cta_arrow %}{% render 'icon', name: 'arrow-right' %}{% endunless %}
       </a>
     {%- endif -%}
   </div>
 
   <div class="mm-product-grid">
     {%- assign target_collection = section.settings.collection -%}
+    {%- if target_collection == blank and section.blocks.size == 0 -%}
+      {%- assign target_collection = collections.all -%}
+    {%- endif -%}
     {%- if target_collection != blank and target_collection.products_count > 0 -%}
       {%- for product in target_collection.products limit: section.settings.products_to_show -%}
         {% render 'product-card', product: product %}
@@ -77,6 +80,18 @@
       "type": "url",
       "id": "cta_link",
       "label": "Fallback link"
+    },
+    {
+      "type": "checkbox",
+      "id": "top_border",
+      "label": "Show top hairline divider",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_cta_arrow",
+      "label": "Hide arrow on CTA link",
+      "default": false
     }
   ],
   "blocks": [
