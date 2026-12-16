@@ -97,7 +97,7 @@ Open **Shopify Admin → Online Store → Themes → Customize**:
 - **Theme Settings → Colors:** Adjust chrome and accent tokens.
 - **Theme Settings → Typography:** Pick a geometric sans font (defaults to `Plus Jakarta Sans` with `Circular` font-family hook if you upload licensed `Circular` WOFF2 files to `assets/`).
 - **Theme Settings → Cart & Quantity Deals:** Set your free shipping threshold and toggle quantity discount tiers.
-- **Theme Settings → Floating Discount Chip:** Customize the `Want 15% off?` chip copy and welcome discount code (`MISHMASH15` by default).
+- **Theme Settings → Floating Discount Chip:** Customize the `Want 15% off?` chip copy and welcome discount code (`GARUT15` by default).
 - **Header & Footer:** Assign your Shopify Navigation menus (`Shop by`, `Products`, and the 4 footer columns) or use the built-in default links.
 - **Homepage Sections:** Replace fallback images/videos in **Editorial Showcase**, **Notebook Comparison**, **Featured Collection** (assign a real Shopify Collection), and **Social Proof Carousel** (`image_picker`, `video_asset`, or external MP4 `video_url`).
 

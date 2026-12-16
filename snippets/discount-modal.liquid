@@ -23,8 +23,8 @@
       {%- if form.posted_successfully? -%}
         <div class="mm-form-status" style="margin-top:20px;padding:16px;background:var(--color-paper-white);border-radius:12px;">
           <p style="margin:0 0 10px;">Welcome! Use your first-order code at checkout:</p>
-          <button type="button" class="mm-btn mm-btn--primary" data-copy-code="{{ settings.discount_code | default: 'MISHMASH15' }}">
-            Copy {{ settings.discount_code | default: 'MISHMASH15' }}
+          <button type="button" class="mm-btn mm-btn--primary" data-copy-code="{{ settings.discount_code | default: 'GARUT15' }}">
+            Copy {{ settings.discount_code | default: 'GARUT15' }}
           </button>
         </div>
       {%- else -%}

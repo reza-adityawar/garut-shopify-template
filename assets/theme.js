@@ -1,5 +1,5 @@
 /**
- * mishmash® — Editorial Paper Boutique Shopify Theme JS
+ * garut — Editorial Paper Boutique Shopify Theme JS
  */
 (function () {
   'use strict';

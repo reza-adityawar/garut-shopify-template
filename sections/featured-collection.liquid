@@ -21,6 +21,11 @@
     {%- else -%}
       {%- for block in section.blocks -%}
         {%- assign fb_handle = block.settings.title | handleize -%}
+        {%- if block.settings.image_asset != blank -%}
+          {%- assign fb_image = block.settings.image_asset | asset_url -%}
+        {%- else -%}
+          {%- assign fb_image = block.settings.image_url -%}
+        {%- endif -%}
         <div {{ block.shopify_attributes }}>
           {% render 'product-card',
             fallback_title: block.settings.title,
@@ -29,7 +34,7 @@
             fallback_price: block.settings.price,
             fallback_compare_price: block.settings.compare_price,
             badge_label: block.settings.badge_label,
-            fallback_image: block.settings.image_url,
+            fallback_image: fb_image,
             fallback_url: block.settings.link
           %}
         </div>
@@ -84,6 +89,7 @@
         { "type": "text", "id": "price", "label": "Price", "default": "€24.00" },
         { "type": "text", "id": "compare_price", "label": "Compare-at price" },
         { "type": "text", "id": "badge_label", "label": "Badge (e.g. 30%)" },
+        { "type": "text", "id": "image_asset", "label": "Theme asset image filename (optional)" },
         { "type": "text", "id": "image_url", "label": "Fallback image URL" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
@@ -95,7 +101,7 @@
       "blocks": [
         { "type": "placeholder_product", "settings": { "title": "2027 Planner", "subtitle": "Time-block · Olive Green", "price": "€24.00", "badge_label": "New" } },
         { "type": "placeholder_product", "settings": { "title": "2027 Wall Planner", "subtitle": "Portrait · 200 gsm", "price": "€18.00" } },
-        { "type": "placeholder_product", "settings": { "title": "Snug Book Cover", "subtitle": "mishmash × merge", "price": "€28.00", "compare_price": "€40.00", "badge_label": "30%" } },
+        { "type": "placeholder_product", "settings": { "title": "Snug Book Cover", "subtitle": "garut × studio", "price": "€28.00", "compare_price": "€40.00", "badge_label": "30%" } },
         { "type": "placeholder_product", "settings": { "title": "Clear Bag", "subtitle": "Multi Strap · Yellow Bloom", "price": "€22.00" } }
       ]
     }

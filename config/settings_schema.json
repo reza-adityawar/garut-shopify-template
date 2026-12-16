@@ -3,9 +3,9 @@
     "name": "theme_info",
     "theme_name": "garut-shopify",
     "theme_version": "1.0.0",
-    "theme_author": "mishmash® Style Reference",
-    "theme_documentation_url": "https://mishmash.pt/",
-    "theme_support_url": "https://mishmash.pt/customer-support"
+    "theme_author": "garut",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev/docs/storefronts/themes"
   },
   {
     "name": "Colors",
@@ -139,7 +139,7 @@
         "type": "text",
         "id": "discount_code",
         "label": "Welcome discount code",
-        "default": "MISHMASH15"
+        "default": "GARUT15"
       }
     ]
   },

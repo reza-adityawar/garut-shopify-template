@@ -39,7 +39,7 @@
         "newsletter_15": {
           "type": "newsletter_card",
           "settings": {
-            "fallback_image_url": "https://a2.storyblok.com/f/224535/2000x2667/b7075fb673/home-page-banner-50-off-bfcm.png/m/0x0/",
+            "image_asset": "newsletter-garut-product.png",
             "bg_color": "#f4debb",
             "badge_label": "15%",
             "title": "Get 15% off your first order.",
@@ -119,7 +119,7 @@
         "naked": {
           "type": "notebook_card",
           "settings": {
-            "fallback_image_url": "https://a.storyblok.com/f/224535/969x970/fd02a89c65/naked-mishmash-2-1-1.jpg",
+            "image_asset": "notebook-naked-garut.jpg",
             "title": "Naked",
             "subtitle": "No-WiFi required.",
             "spec_1": "Opens 180º flat",
@@ -131,7 +131,7 @@
         "tabbed": {
           "type": "notebook_card",
           "settings": {
-            "fallback_image_url": "https://a.storyblok.com/f/224535/1000x1000/748cd8fc8d/tabbed-mishmash-7.jpg",
+            "image_asset": "notebook-tabbed-garut.jpg",
             "title": "Tabbed",
             "subtitle": "Multitasking marvel.",
             "spec_1": "Opens flat",
@@ -143,7 +143,7 @@
         "log_refill": {
           "type": "notebook_card",
           "settings": {
-            "fallback_image_url": "https://a.storyblok.com/f/224535/1000x1000/fb78e05824/log-cover-2026-mishmash-8.jpg",
+            "image_asset": "notebook-log-garut.jpg",
             "title": "Log Refill",
             "subtitle": "Build it your way.",
             "spec_1": "Up to 4 Refills",
@@ -211,18 +211,18 @@
             "subtitle": "Time-block · Olive Green",
             "price": "€24.00",
             "badge_label": "New",
-            "image_url": "https://a.storyblok.com/f/224535/1900x1224/b47d79da10/banner-shop-planners-gifting-2026-1.jpg"
+            "image_asset": "arrival-planner-garut.jpg"
           }
         },
         "na2": {
           "type": "placeholder_product",
           "settings": {
             "title": "Snug Book Cover",
-            "subtitle": "mishmash × merge",
+            "subtitle": "garut × studio",
             "price": "€28.00",
             "compare_price": "€40.00",
             "badge_label": "30%",
-            "image_url": "https://a.storyblok.com/f/224535/1900x1224/88b4b3b8c9/banner-shop-snug-book-cover-1-1.jpg"
+            "image_asset": "arrival-book-cover-garut.jpg"
           }
         },
         "na3": {
@@ -231,7 +231,7 @@
             "title": "Log Refill — 2027 Planner",
             "subtitle": "100 gsm · 80 pages",
             "price": "€8.00",
-            "image_url": "https://a.storyblok.com/f/224535/1000x1334/93e6b2c5f2/log-refill-2027-planner-mishmash-2026-2.jpg"
+            "image_asset": "arrival-refill-garut.jpg"
           }
         },
         "na4": {
@@ -240,7 +240,7 @@
             "title": "Naked Notebook",
             "subtitle": "Plain · 100 gsm",
             "price": "€14.00",
-            "image_url": "https://a.storyblok.com/f/224535/1760x1986/de3804c169/layout-naked-2025-plain.jpg"
+            "image_asset": "arrival-naked-garut.jpg"
           }
         }
       },
