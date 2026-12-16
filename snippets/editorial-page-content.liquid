@@ -1,0 +1,237 @@
+{%- comment -%}
+  Reusable Garut editorial page renderer for info, support, legal, and brand pages.
+  Matches design.md: #ffffff canvas, #f2f2f2 / #f4debb surfaces, 1px #e3e3e3 borders, 12px card radius.
+{%- endcomment -%}
+
+{%- assign page_title_text = 'About garut' -%}
+{%- assign page_badge = 'STUDIO' -%}
+{%- assign page_intro = 'Minimalist design objects, stoneware, and paper goods crafted for quiet everyday rituals.' -%}
+{%- assign card_1_title = 'Material Integrity' -%}
+{%- assign card_1_body = 'Every garut object is selected for tactile honesty — matte stoneware, solid wood, natural linen, and 100–200 gsm European FSC-certified paper.' -%}
+{%- assign card_2_title = 'Restrained Aesthetic' -%}
+{%- assign card_2_body = 'We strip away visual noise so clean proportions, natural textures, and thoughtful utility take center stage in your workspace.' -%}
+{%- assign card_3_title = 'Made to Last' -%}
+{%- assign card_3_body = 'Designed for daily repetition — refillable systems, durable finishes, and timeless palettes that age gracefully.' -%}
+{%- assign show_contact_form = false -%}
+{%- assign show_newsletter_form = false -%}
+
+{%- case slug -%}
+  {%- when 'paper' -%}
+    {%- assign page_badge = 'PRODUCT' -%}
+    {%- assign page_title_text = 'Premium Paper & Materials' -%}
+    {%- assign page_intro = 'Uncoated, bleed-resistant 100–200 gsm paper paired with matte stoneware, cotton canvas, and natural timber.' -%}
+    {%- assign card_1_title = '100 gsm Writing Paper' -%}
+    {%- assign card_1_body = 'Smooth ivory uncoated stock engineered for fountain pens, gel ink, and fineliners with minimal ghosting.' -%}
+    {%- assign card_2_title = '200 gsm Sketch & Wall Stock' -%}
+    {%- assign card_2_body = 'Heavyweight archival sheets designed for markers, light watercolor washes, and structural desk planners.' -%}
+    {%- assign card_3_title = 'FSC-Certified Sourcing' -%}
+    {%- assign card_3_body = 'Responsibly sourced European mills with acid-free paper chemistry for long-term archival clarity.' -%}
+
+  {%- when 'pens' -%}
+    {%- assign page_badge = 'PRODUCT' -%}
+    {%- assign page_title_text = 'Testing Pens & Everyday Tools' -%}
+    {%- assign page_intro = 'Every garut paper weight is tested across fountain pens, rollerballs, pigment liners, and brush markers.' -%}
+    {%- assign card_1_title = 'Fountain Pen Friendly' -%}
+    {%- assign card_1_body = 'Zero feathering on fine and medium nibs, with balanced drying time on uncoated 100 gsm spreads.' -%}
+    {%- assign card_2_title = 'Gel & Rollerball' -%}
+    {%- assign card_2_body = 'Crisp ink definition without smudging — ideal for rapid daily time-blocking and studio notes.' -%}
+    {%- assign card_3_title = 'Pigment & Brush Markers' -%}
+    {%- assign card_3_body = 'Use 120–200 gsm refills for heavy ink layers, architectural sketches, and color-coded layouts.' -%}
+
+  {%- when 'layouts' -%}
+    {%- assign page_badge = 'PRODUCT' -%}
+    {%- assign page_title_text = 'Paper Layouts' -%}
+    {%- assign page_intro = 'Five quiet interior systems — Plain, Lined, Dotted, Grid, and Frames — built to adapt to how you think.' -%}
+    {%- assign card_1_title = 'Plain & Dotted' -%}
+    {%- assign card_1_body = 'Open canvas for visual thinkers, sketching, and unstructured ideation without visual clutter.' -%}
+    {%- assign card_2_title = 'Lined & Grid' -%}
+    {%- assign card_2_body = 'Measured 5 mm square grids and clean horizontal rules for structured notes and technical layouts.' -%}
+    {%- assign card_3_title = 'Frames & Time-Block' -%}
+    {%- assign card_3_body = 'Modular daily and weekly frames engineered to organize projects, meetings, and quiet focus blocks.' -%}
+
+  {%- when 'custom-notebooks' or 'personalization' or 'custom-pens' -%}
+    {%- assign page_badge = 'BUSINESS' -%}
+    {%- assign page_title_text = 'Custom Studio Editions & Personalization' -%}
+    {%- assign page_intro = 'Bespoke corporate gifting, studio editions, and debossed monograms tailored by the garut team.' -%}
+    {%- assign card_1_title = 'Custom Covers & Packaging' -%}
+    {%- assign card_1_body = 'Blind debossing, foil stamping, and custom kraft gift boxes starting from 50 units for studios and teams.' -%}
+    {%- assign card_2_title = 'Curated Gift Sets' -%}
+    {%- assign card_2_body = 'Pair stoneware desk objects, notebooks, and woven accessories into ready-to-ship welcome kits.' -%}
+    {%- assign card_3_title = 'Request a Quote' -%}
+    {%- assign card_3_body = 'Share your timeline, quantity, and branding requirements below and our studio will reply within 1 business day.' -%}
+    {%- assign show_contact_form = true -%}
+
+  {%- when 'brand-assets' -%}
+    {%- assign page_badge = 'BRAND' -%}
+    {%- assign page_title_text = 'Brand Assets & Press Kit' -%}
+    {%- assign page_intro = 'Official garut wordmarks, product photography guidelines, and studio lookbook references.' -%}
+    {%- assign card_1_title = 'Wordmark Usage' -%}
+    {%- assign card_1_body = 'Always render the garut wordmark in Ink (#171717) on Paper White (#ffffff) or Paper White on kraft/dark surfaces.' -%}
+    {%- assign card_2_title = 'Color Discipline' -%}
+    {%- assign card_2_body = 'Achromatic interface chrome paired strictly with Buttercream (#f4debb) and Amber Tag (#f9cb86) accents.' -%}
+    {%- assign card_3_title = 'Press Inquiries' -%}
+    {%- assign card_3_body = 'Need high-resolution lifestyle photography or samples for editorial features? Reach out via our contact form.' -%}
+
+  {%- when 'newsletter' -%}
+    {%- assign page_badge = '15% OFF' -%}
+    {%- assign page_title_text = 'Join the garut Journal & Save 15%' -%}
+    {%- assign page_intro = 'Subscribe for new studio releases, restock alerts, and 15% off your first order with code GARUT15.' -%}
+    {%- assign show_newsletter_form = true -%}
+
+  {%- when 'retailers' -%}
+    {%- assign page_badge = 'STOCKISTS' -%}
+    {%- assign page_title_text = 'Retailers & Concept Stores' -%}
+    {%- assign page_intro = 'Find garut objects and paper goods across curated design boutiques, galleries, and concept shops.' -%}
+    {%- assign card_1_title = 'Bandung & Jakarta' -%}
+    {%- assign card_1_body = 'Available at flagship studio stockists and independent design concept spaces across West Java and Jakarta.' -%}
+    {%- assign card_2_title = 'Regional Concept Partners' -%}
+    {%- assign card_2_body = 'Curated stationery and home-object assortments stocked in Yogyakarta, Surabaya, and Bali.' -%}
+    {%- assign card_3_title = 'Wholesale Inquiries' -%}
+    {%- assign card_3_body = 'Interested in carrying garut in your store? Send us a message with your shop profile.' -%}
+    {%- assign show_contact_form = true -%}
+
+  {%- when 'customer-support' or 'product-support' -%}
+    {%- assign page_badge = 'SUPPORT' -%}
+    {%- assign page_title_text = 'Customer & Product Support' -%}
+    {%- assign page_intro = 'Questions about sizing, paper weights, stoneware care, or an active order? We are here to help.' -%}
+    {%- assign card_1_title = 'Order Tracking' -%}
+    {%- assign card_1_body = 'Tracking numbers are emailed automatically as soon as your kraft parcel leaves our studio.' -%}
+    {%- assign card_2_title = 'Stoneware & Linen Care' -%}
+    {%- assign card_2_body = 'Wipe matte ceramics with a damp cloth; spot-clean woven cotton and linen accessories gently with mild soap.' -%}
+    {%- assign card_3_title = 'Quantity Deals' -%}
+    {%- assign card_3_body = 'Automatic bundle savings apply in your bag: 5% off on 3+ items, 10% off on 5+ items, and 15% off on 10+ items.' -%}
+    {%- assign show_contact_form = true -%}
+
+  {%- when 'orders-and-shipping' -%}
+    {%- assign page_badge = 'SHIPPING' -%}
+    {%- assign page_title_text = 'Orders & Shipping' -%}
+    {%- assign page_intro = 'Orders placed before 14:00 WIB dispatch within 1–2 business days in plastic-free kraft packaging.' -%}
+    {%- assign card_1_title = 'Processing Time' -%}
+    {%- assign card_1_body = 'Standard orders ship within 24–48 business hours. Custom monogram orders require 3–5 business days.' -%}
+    {%- assign card_2_title = 'Free Shipping Threshold' -%}
+    {%- assign card_2_body = 'Enjoy complimentary tracked shipping when your cart reaches the free shipping threshold shown in your bag.' -%}
+    {%- assign card_3_title = 'International Delivery' -%}
+    {%- assign card_3_body = 'Tracked express delivery available worldwide with duties and taxes calculated transparently at checkout.' -%}
+
+  {%- when 'returns-and-exchanges' -%}
+    {%- assign page_badge = 'RETURNS' -%}
+    {%- assign page_title_text = 'Returns & Exchanges' -%}
+    {%- assign page_intro = 'Unused items in original packaging can be returned or exchanged within 30 days of delivery.' -%}
+    {%- assign card_1_title = '30-Day Return Window' -%}
+    {%- assign card_1_body = 'Items must be unused, unsealed, and returned in their original protective kraft box.' -%}
+    {%- assign card_2_title = 'Easy Exchanges' -%}
+    {%- assign card_2_body = 'Need a different color, layout, or size? Contact us with your order number for a fast swap.' -%}
+    {%- assign card_3_title = 'Damaged in Transit' -%}
+    {%- assign card_3_body = 'If ceramic or paper goods arrive damaged, send a quick photo within 48 hours for an immediate replacement.' -%}
+
+  {%- when 'contact' -%}
+    {%- assign page_badge = 'CONTACT' -%}
+    {%- assign page_title_text = 'Get in touch with garut' -%}
+    {%- assign page_intro = 'Have a question about an order, wholesale partnership, or custom edition? Write to our studio directly.' -%}
+    {%- assign show_contact_form = true -%}
+
+  {%- when 'journal' -%}
+    {%- assign page_badge = 'JOURNAL' -%}
+    {%- assign page_title_text = 'garut Journal' -%}
+    {%- assign page_intro = 'Notes on tactile objects, quiet workspace rituals, and behind-the-scenes stories from our studio.' -%}
+    {%- assign card_1_title = 'Designing for Quiet Desks' -%}
+    {%- assign card_1_body = 'Why reducing interface and desk clutter helps creative ideas surface faster.' -%}
+    {%- assign card_2_title = 'Behind Our Stoneware & Paper' -%}
+    {%- assign card_2_body = 'Pairing matte ceramic vessels with 100–200 gsm uncoated paper for daily longevity.' -%}
+    {%- assign card_3_title = 'The 15-Minute Morning Reset' -%}
+    {%- assign card_3_body = 'A simple analog planning habit using frames, time-blocks, and distraction-free pages.' -%}
+
+  {%- when 'cookie-policy' or 'privacy-policy' or 'terms-and-conditions' or 'privacy-policy-page' -%}
+    {%- assign page_badge = 'LEGAL' -%}
+    {%- if slug == 'cookie-policy' -%}
+      {%- assign page_title_text = 'Cookie Policy' -%}
+      {%- assign page_intro = 'How garut uses essential cookies and local storage to keep your bag, wishlist, and preferences working smoothly.' -%}
+    {%- elsif slug == 'terms-and-conditions' -%}
+      {%- assign page_title_text = 'Terms & Conditions' -%}
+      {%- assign page_intro = 'Clear terms governing orders, pricing, shipping, returns, and intellectual property on garut.' -%}
+    {%- else -%}
+      {%- assign page_title_text = 'Privacy Policy' -%}
+      {%- assign page_intro = 'We respect your privacy and only collect data necessary to fulfill orders and send opted-in updates.' -%}
+    {%- endif -%}
+    {%- assign card_1_title = 'Essential Storage' -%}
+    {%- assign card_1_body = 'Cart state and wishlist items are stored strictly for storefront functionality and never sold to third parties.' -%}
+    {%- assign card_2_title = 'Email Preferences' -%}
+    {%- assign card_2_body = 'Newsletter subscribers may unsubscribe in one click from any email footer at any time.' -%}
+    {%- assign card_3_title = 'Data Requests' -%}
+    {%- assign card_3_body = 'Reach out via our contact form anytime to request access, correction, or deletion of your customer record.' -%}
+{%- endcase -%}
+
+<section class="mm-container mm-section">
+  <div style="max-width:780px;">
+    <span class="mm-pill-badge" style="margin-bottom:16px;">{{ page_badge }}</span>
+    <h1 style="margin:0;font-size:46px;font-weight:500;line-height:1.06;">{{ page_title_text }}</h1>
+    <p style="margin:16px 0 0;font-size:18px;line-height:1.35;color:var(--color-iron);">
+      {{ page_intro }}
+    </p>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="{{ routes.all_products_collection_url }}" class="mm-btn mm-btn--primary">Shop collection</a>
+      <a href="{{ routes.root_url }}" class="mm-btn mm-btn--ghost">Back to home</a>
+    </div>
+  </div>
+
+  {%- if show_newsletter_form -%}
+    <div style="margin-top:40px;padding:32px;background:var(--color-buttercream);border-radius:16px;max-width:640px;">
+      <h2 style="margin:0;font-size:24px;font-weight:500;">Get 15% off your first order.</h2>
+      <p style="margin:8px 0 18px;font-size:15px;color:rgba(23,23,23,0.75);">
+        Enter your email to receive welcome code <strong>{{ settings.discount_code | default: 'GARUT15' }}</strong>.
+      </p>
+      {%- form 'customer', id: 'mm-info-newsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,info-page">
+        {%- if form.posted_successfully? -%}
+          <p class="mm-form-status">{{ 'general.newsletter.success' | t }}</p>
+        {%- else -%}
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <label for="mm-info-nl-email" class="sr-only">Email</label>
+            <input id="mm-info-nl-email" type="email" name="contact[email]" class="mm-input" style="flex:1 1 220px;" placeholder="{{ 'general.newsletter.email_placeholder' | t }}" required>
+            <button type="submit" class="mm-btn mm-btn--primary">{{ 'general.newsletter.button_label' | t }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  {%- unless slug == 'newsletter' or slug == 'contact' -%}
+    <div class="mm-comparison-grid" style="margin-top:48px;">
+      <article class="mm-product-card">
+        <h2 style="margin:0 0 10px;font-size:20px;font-weight:500;">{{ card_1_title }}</h2>
+        <p style="margin:0;font-size:15px;line-height:1.45;color:var(--color-iron);">{{ card_1_body }}</p>
+      </article>
+      <article class="mm-product-card">
+        <h2 style="margin:0 0 10px;font-size:20px;font-weight:500;">{{ card_2_title }}</h2>
+        <p style="margin:0;font-size:15px;line-height:1.45;color:var(--color-iron);">{{ card_2_body }}</p>
+      </article>
+      <article class="mm-product-card">
+        <h2 style="margin:0 0 10px;font-size:20px;font-weight:500;">{{ card_3_title }}</h2>
+        <p style="margin:0;font-size:15px;line-height:1.45;color:var(--color-iron);">{{ card_3_body }}</p>
+      </article>
+    </div>
+  {%- endunless -%}
+
+  {%- if show_contact_form -%}
+    <div style="margin-top:48px;padding:32px;background:var(--color-bone);border-radius:16px;max-width:640px;">
+      <h2 style="margin:0 0 16px;font-size:24px;font-weight:500;">Send us a message</h2>
+      {%- form 'contact', id: 'mm-editorial-contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="mm-form-status">Thank you! Our studio team has received your message and will reply shortly.</p>
+        {%- else -%}
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <label for="mm-contact-name" class="sr-only">Name</label>
+            <input id="mm-contact-name" type="text" name="contact[name]" class="mm-input" placeholder="Your name" required>
+            <label for="mm-contact-email" class="sr-only">Email</label>
+            <input id="mm-contact-email" type="email" name="contact[email]" class="mm-input" placeholder="Your email" required>
+            <label for="mm-contact-body" class="sr-only">Message</label>
+            <textarea id="mm-contact-body" name="contact[body]" rows="4" class="mm-input" placeholder="How can we help?" required></textarea>
+            <div>
+              <button type="submit" class="mm-btn mm-btn--primary">Send message</button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</section>

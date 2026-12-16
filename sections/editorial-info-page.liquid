@@ -1,0 +1,15 @@
+{% render 'editorial-page-content', slug: section.settings.page_slug %}
+
+{% schema %}
+{
+  "name": "Editorial Info Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_slug",
+      "label": "Page content key",
+      "default": "about-us"
+    }
+  ]
+}
+{% endschema %}

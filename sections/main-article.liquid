@@ -1,0 +1,25 @@
+<article class="mm-container mm-section" style="max-width:820px;">
+  <span class="mm-pill-badge" style="margin-bottom:16px;">JOURNAL</span>
+  <h1 style="margin:0;font-size:38px;font-weight:500;line-height:1.12;">{{ article.title }}</h1>
+  <p style="margin:12px 0 24px;font-size:14px;color:var(--color-iron);">
+    {{ article.author }} &middot; {{ article.published_at | date: '%B %d, %Y' }}
+  </p>
+  {%- if article.image != blank -%}
+    <div style="border-radius:12px;overflow:hidden;margin-bottom:28px;background:var(--color-bone);">
+      <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.title | escape }}" width="1200" height="800" loading="eager">
+    </div>
+  {%- endif -%}
+  <div style="font-size:16px;line-height:1.55;">
+    {{ article.content }}
+  </div>
+  <div style="margin-top:36px;">
+    <a href="{{ blog.url | default: routes.root_url }}" class="mm-btn mm-btn--outline">Back to journal</a>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Blog Article",
+  "settings": []
+}
+{% endschema %}

@@ -35,6 +35,7 @@
         "card_1": {
           "type": "featured_card",
           "settings": {
+            "image_asset": "arrival-planner-garut.jpg",
             "title": "2027 Planner",
             "subtitle": "Dusty Pink · Midnight Blue · Olive"
           }
@@ -42,6 +43,7 @@
         "card_2": {
           "type": "featured_card",
           "settings": {
+            "image_asset": "log-collection-garut.jpg",
             "title": "Log Collection",
             "subtitle": "Modular & Refillable"
           }
@@ -49,6 +51,7 @@
         "card_3": {
           "type": "featured_card",
           "settings": {
+            "image_asset": "notebook-naked-garut.jpg",
             "title": "Naked Notebook",
             "subtitle": "Opens 180° flat"
           }

@@ -41,7 +41,30 @@
                     {%- assign trimmed = line | strip -%}
                     {%- if trimmed != blank -%}
                       {%- assign pair = trimmed | split: '|' -%}
-                      <li><a href="{{ pair[1] | default: '#' | strip }}" class="mm-footer__link">{{ pair[0] | strip }}</a></li>
+                      {%- assign raw_url = pair[1] | default: '#' | strip -%}
+                      {%- assign resolved_url = raw_url -%}
+                      {%- if raw_url contains '/pages/' -%}
+                        {%- assign p_slug = raw_url | remove: '/pages/' | strip -%}
+                        {%- if pages[p_slug] != blank -%}
+                          {%- assign resolved_url = pages[p_slug].url -%}
+                        {%- else -%}
+                          {%- assign resolved_url = routes.root_url | append: '?view=' | append: p_slug -%}
+                        {%- endif -%}
+                      {%- elsif raw_url contains '/blogs/' -%}
+                        {%- assign b_slug = raw_url | remove: '/blogs/' | strip -%}
+                        {%- if blogs[b_slug] != blank -%}
+                          {%- assign resolved_url = blogs[b_slug].url -%}
+                        {%- else -%}
+                          {%- assign resolved_url = routes.root_url | append: '?view=' | append: b_slug -%}
+                        {%- endif -%}
+                      {%- elsif raw_url contains '/collections/sample-shop' -%}
+                        {%- if collections['sample-shop'] != blank -%}
+                          {%- assign resolved_url = collections['sample-shop'].url -%}
+                        {%- else -%}
+                          {%- assign resolved_url = routes.all_products_collection_url -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                      <li><a href="{{ resolved_url }}" class="mm-footer__link">{{ pair[0] | strip }}</a></li>
                     {%- endif -%}
                   {%- endfor -%}
                 {%- endif -%}
@@ -56,13 +79,13 @@
       <div class="mm-footer__legal">
         <span>&copy; {{ shop.name }} {{ 'now' | date: '%Y' }}</span>
         <span aria-hidden="true">&middot;</span>
-        <a href="/policies/privacy-policy">Privacy Policy</a>
+        <a href="{% if shop.privacy_policy != blank %}{{ shop.privacy_policy.url }}{% else %}{{ routes.root_url }}?view=privacy-policy{% endif %}">Privacy Policy</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="/policies/terms-of-service">Terms and Conditions</a>
+        <a href="{% if shop.terms_of_service != blank %}{{ shop.terms_of_service.url }}{% else %}{{ routes.root_url }}?view=terms-and-conditions{% endif %}">Terms and Conditions</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="/pages/cookie-policy">Cookie Policy</a>
+        <a href="{% if pages['cookie-policy'] != blank %}{{ pages['cookie-policy'].url }}{% else %}{{ routes.root_url }}?view=cookie-policy{% endif %}">Cookie Policy</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="/pages/customer-support">Customer Support</a>
+        <a href="{% if pages['customer-support'] != blank %}{{ pages['customer-support'].url }}{% else %}{{ routes.root_url }}?view=customer-support{% endif %}">Customer Support</a>
       </div>
 
       {%- if section.settings.show_social -%}

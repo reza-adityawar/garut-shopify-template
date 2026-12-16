@@ -27,8 +27,7 @@
       <label for="mm-sort-select" class="sr-only">{{ 'collections.general.sort_by' | t }}</label>
       <select
         id="mm-sort-select"
-        class="mm-input"
-        style="width:auto;padding:10px 14px;font-size:14px;"
+        class="mm-select"
         onchange="window.location.search='sort_by='+this.value"
       >
         {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "editorial-info-page",
+      "settings": {
+        "page_slug": "privacy-policy"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

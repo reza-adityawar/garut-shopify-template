@@ -84,9 +84,9 @@
               {%- endfor -%}
             {%- else -%}
               <li><a href="{{ routes.all_products_collection_url }}" class="mm-mega-col__link">Shop all</a></li>
-              <li><a href="{{ routes.collections_url }}/new-arrivals" class="mm-mega-col__link">New arrivals</a></li>
-              <li><a href="{{ routes.collections_url }}/bestsellers" class="mm-mega-col__link">Bestsellers</a></li>
-              <li><a href="{{ routes.collections_url }}/sale" class="mm-mega-col__link">Sale</a></li>
+              <li><a href="{% if collections['new-arrivals'] != blank %}{{ collections['new-arrivals'].url }}{% else %}{{ routes.all_products_collection_url }}?sort_by=created-descending{% endif %}" class="mm-mega-col__link">New arrivals</a></li>
+              <li><a href="{% if collections['bestsellers'] != blank %}{{ collections['bestsellers'].url }}{% else %}{{ routes.all_products_collection_url }}?sort_by=best-selling{% endif %}" class="mm-mega-col__link">Bestsellers</a></li>
+              <li><a href="{% if collections['sale'] != blank %}{{ collections['sale'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Sale</a></li>
               <li><a href="{{ routes.all_products_collection_url }}" class="mm-mega-col__link">Gift card</a></li>
             {%- endif -%}
           </ul>
@@ -100,12 +100,12 @@
                 <li><a href="{{ link.url }}" class="mm-mega-col__link">{{ link.title }}</a></li>
               {%- endfor -%}
             {%- else -%}
-              <li><a href="{{ routes.collections_url }}/planners" class="mm-mega-col__link">Planners</a></li>
-              <li><a href="{{ routes.collections_url }}/notebooks" class="mm-mega-col__link">Notebooks</a></li>
-              <li><a href="{{ routes.collections_url }}/log-collection" class="mm-mega-col__link">Log Collection</a></li>
-              <li><a href="{{ routes.collections_url }}/stickers" class="mm-mega-col__link">Stickers</a></li>
-              <li><a href="{{ routes.collections_url }}/writing" class="mm-mega-col__link">Writing</a></li>
-              <li><a href="{{ routes.collections_url }}/accessories" class="mm-mega-col__link">Accessories</a></li>
+              <li><a href="{% if collections['planners'] != blank %}{{ collections['planners'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Planners</a></li>
+              <li><a href="{% if collections['notebooks'] != blank %}{{ collections['notebooks'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Notebooks</a></li>
+              <li><a href="{% if collections['log-collection'] != blank %}{{ collections['log-collection'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Log Collection</a></li>
+              <li><a href="{% if collections['stickers'] != blank %}{{ collections['stickers'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Stickers</a></li>
+              <li><a href="{% if collections['writing'] != blank %}{{ collections['writing'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Writing</a></li>
+              <li><a href="{% if collections['accessories'] != blank %}{{ collections['accessories'].url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="mm-mega-col__link">Accessories</a></li>
             {%- endif -%}
           </ul>
         </div>
@@ -119,6 +119,8 @@
                   <div class="mm-mega-card__media">
                     {%- if block.settings.image != blank -%}
                       <img src="{{ block.settings.image | image_url: width: 420 }}" alt="{{ block.settings.title | escape }}" width="420" height="315" loading="lazy">
+                    {%- elsif block.settings.image_asset != blank -%}
+                      <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="420" height="315" loading="lazy">
                     {%- endif -%}
                   </div>
                   <p class="mm-mega-card__title">{{ block.settings.title }}</p>
@@ -226,6 +228,11 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme asset image filename (optional)"
         },
         {
           "type": "text",

@@ -52,7 +52,7 @@
               </label>
               <select
                 id="Option-{{ forloop.index }}"
-                class="mm-input"
+                class="mm-select mm-select--full"
                 onchange="document.getElementById('mm-pdp-variant-id').value=this.options[this.selectedIndex].dataset.variantId || '{{ current_variant.id }}'"
               >
                 {%- for value in option.values -%}

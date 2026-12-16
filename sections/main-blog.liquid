@@ -1,0 +1,48 @@
+<section class="mm-container mm-section">
+  <div class="mm-section-head">
+    <h1 class="mm-section-head__title">{{ blog.title | default: 'garut Journal' }}</h1>
+  </div>
+
+  {%- paginate blog.articles by 9 -%}
+    {%- if blog.articles.size > 0 -%}
+      <div class="mm-comparison-grid">
+        {%- for article in blog.articles -%}
+          <article class="mm-product-card">
+            <div class="mm-product-card__media">
+              <a href="{{ article.url }}">
+                {%- if article.image != blank -%}
+                  <img class="mm-img-primary" src="{{ article.image | image_url: width: 800 }}" alt="{{ article.title | escape }}" width="800" height="1000" loading="lazy">
+                {%- else -%}
+                  <img class="mm-img-primary" src="{{ 'hero-garut.jpg' | asset_url }}" alt="{{ article.title | escape }}" width="800" height="1000" loading="lazy">
+                {%- endif -%}
+              </a>
+            </div>
+            <div class="mm-product-card__body">
+              <div>
+                <h2 class="mm-product-card__title" style="font-size:20px;">
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h2>
+                {%- if article.excerpt_or_content != blank -%}
+                  <p class="mm-product-card__subtitle">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+                {%- endif -%}
+              </div>
+              <div class="mm-product-card__footer">
+                <span style="font-size:12px;color:var(--color-iron);">{{ article.published_at | date: '%b %d, %Y' }}</span>
+                <a href="{{ article.url }}" class="mm-btn mm-btn--outline">Read</a>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      {% render 'editorial-page-content', slug: 'journal' %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Blog Posts",
+  "settings": []
+}
+{% endschema %}

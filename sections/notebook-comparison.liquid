@@ -1,8 +1,12 @@
 <section class="mm-container mm-section" data-reveal>
   <div class="mm-section-head">
     <h2 class="mm-section-head__title">{{ section.settings.heading | default: 'Which notebook are you?' | escape }}</h2>
+    {%- assign nb_default_url = routes.all_products_collection_url -%}
+    {%- if collections['notebooks'] != blank -%}
+      {%- assign nb_default_url = collections['notebooks'].url -%}
+    {%- endif -%}
     {%- if section.settings.cta_label != blank -%}
-      <a href="{{ section.settings.cta_link | default: '/collections/notebooks' }}" class="mm-btn mm-btn--primary">
+      <a href="{{ section.settings.cta_link | default: nb_default_url }}" class="mm-btn mm-btn--primary">
         {{ section.settings.cta_label | escape }}
       </a>
     {%- endif -%}
@@ -29,7 +33,7 @@
             {% render 'icon', name: 'heart' %}
           </button>
 
-          <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}">
+          <a href="{{ prod.url | default: block.settings.link | default: nb_default_url }}">
             {%- if prod.featured_image != blank -%}
               <img class="mm-img-primary" src="{{ prod.featured_image | image_url: width: 800 }}" alt="{{ prod.title | escape }}" width="800" height="1000" loading="lazy">
               {%- if prod.images[1] != blank -%}
@@ -53,7 +57,7 @@
         <div class="mm-product-card__body">
           <div>
             <h3 class="mm-product-card__title" style="font-size:20px;">
-              <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}">
+              <a href="{{ prod.url | default: block.settings.link | default: nb_default_url }}">
                 {{ prod.title | default: block.settings.title | escape }}
               </a>
             </h3>
@@ -94,7 +98,7 @@
                 {{ 'products.product.add_to_cart' | t }}
               </button>
             {%- else -%}
-              <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}" class="mm-btn mm-btn--outline">
+              <a href="{{ prod.url | default: block.settings.link | default: nb_default_url }}" class="mm-btn mm-btn--outline">
                 {{ 'products.product.view_product' | t }}
               </a>
             {%- endif -%}

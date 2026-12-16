@@ -1,11 +1,18 @@
-<section class="mm-container mm-section" style="text-align:center;padding-top:80px;padding-bottom:80px;">
-  <span class="mm-pill-badge" style="margin-bottom:16px;">404</span>
-  <h1 style="margin:0;font-size:46px;font-weight:500;line-height:1.04;">Page not found.</h1>
-  <p style="margin:16px auto 28px;max-width:440px;color:var(--color-iron);">
-    The page you are looking for does not exist or has been moved.
-  </p>
-  <a href="{{ routes.root_url }}" class="mm-btn mm-btn--primary">Back to store</a>
-</section>
+{%- assign clean_path = request.path | downcase | remove_first: '/pages/' | remove_first: '/blogs/' | remove_first: '/policies/' | split: '/' | first -%}
+{%- assign known_slugs = 'paper,pens,layouts,custom-notebooks,personalization,custom-pens,about-us,journal,brand-assets,newsletter,retailers,customer-support,returns-and-exchanges,product-support,orders-and-shipping,contact,cookie-policy,privacy-policy,terms-of-service,terms-and-conditions' | split: ',' -%}
+
+{%- if known_slugs contains clean_path -%}
+  {% render 'editorial-page-content', slug: clean_path %}
+{%- else -%}
+  <section class="mm-container mm-section" style="text-align:center;padding-top:80px;padding-bottom:80px;">
+    <span class="mm-pill-badge" style="margin-bottom:16px;">404</span>
+    <h1 style="margin:0;font-size:46px;font-weight:500;line-height:1.04;">Page not found.</h1>
+    <p style="margin:16px auto 28px;max-width:440px;color:var(--color-iron);">
+      The page you are looking for does not exist or has been moved.
+    </p>
+    <a href="{{ routes.root_url }}" class="mm-btn mm-btn--primary">Back to store</a>
+  </section>
+{%- endif -%}
 
 {% schema %}
 {
