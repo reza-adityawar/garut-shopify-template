@@ -2,8 +2,61 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "blocks": {
+        "highlight-1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "craft",
+            "text": "Crafted locally"
+          }
+        },
+        "highlight-2": {
+          "type": "highlight",
+          "settings": {
+            "icon": "shipping",
+            "text": "Free shipping in EU over €100"
+          }
+        },
+        "highlight-3": {
+          "type": "highlight",
+          "settings": {
+            "icon": "verified",
+            "text": "Minimalist stoneware & glaze"
+          }
+        }
+      },
+      "block_order": [
+        "highlight-1",
+        "highlight-2",
+        "highlight-3"
+      ],
+      "settings": {
+        "show_quantity_deals": true,
+        "deals_heading": "Save more on quantity deals"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-banner",
+      "settings": {
+        "layout_style": "contained_card",
+        "bg_color": "#f2f2f2",
+        "heading": "Join the studio list",
+        "description": "Receive quiet dispatches on new paper editions, restocks, and 15% off your first order.",
+        "button_label": "Join",
+        "image_asset": "footer-garut-box.jpg"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "related",
+    "newsletter"
+  ]
 }

@@ -1,67 +1,140 @@
-<section class="mm-container mm-section">
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign primary_collection = product.collections.first -%}
+{%- assign shipping_threshold = settings.free_shipping_threshold | default: 100 -%}
+
+<section class="mm-container mm-pdp-section" data-pdp-root>
+  <nav aria-label="Breadcrumb" class="mm-pdp-breadcrumb">
+    <ol class="mm-pdp-breadcrumb__list">
+      <li><a href="{{ routes.root_url }}">Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li>
+        <a href="{{ primary_collection.url | default: routes.all_products_collection_url }}">
+          {{ primary_collection.title | default: 'Products' | escape }}
+        </a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li class="mm-pdp-breadcrumb__current" aria-current="page">{{ product.title | escape }}</li>
+    </ol>
+  </nav>
+
   <div class="mm-pdp-grid">
-    <div class="mm-pdp-gallery">
-      {%- for media in product.media -%}
-        <div class="mm-pdp-gallery__item">
-          <img
-            src="{{ media | image_url: width: 1200 }}"
-            alt="{{ media.alt | default: product.title | escape }}"
-            width="1200"
-            height="1500"
-            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+    <div>
+      <div class="mm-pdp-gallery">
+        {%- for media in product.media -%}
+          <div
+            class="mm-pdp-gallery__item{% if forloop.first %} is-active{% endif %}"
+            data-pdp-media-item="{{ forloop.index0 }}"
           >
+            <img
+              src="{{ media | image_url: width: 1200 }}"
+              alt="{{ media.alt | default: product.title | escape }}"
+              width="1200"
+              height="900"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+            >
+          </div>
+        {%- else -%}
+          <div class="mm-pdp-gallery__item is-active" data-pdp-media-item="0">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div class="mm-pdp-thumbs" aria-label="Product angles">
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="mm-pdp-thumb{% if forloop.first %} is-active{% endif %}"
+              aria-label="View angle {{ forloop.index }}"
+              data-pdp-thumb="{{ forloop.index0 }}"
+            >
+              <img
+                src="{{ media | image_url: width: 200 }}"
+                alt="{{ media.alt | default: product.title | escape }}"
+                width="112"
+                height="112"
+                loading="lazy"
+              >
+            </button>
+          {%- endfor -%}
         </div>
-      {%- else -%}
-        <div class="mm-pdp-gallery__item">
-          {{ 'product-1' | placeholder_svg_tag }}
-        </div>
-      {%- endfor -%}
+      {%- endif -%}
     </div>
 
-    <div>
-      {%- assign current_variant = product.selected_or_first_available_variant -%}
-      {%- if product.compare_at_price > product.price -%}
-        {%- assign diff = product.compare_at_price | minus: product.price -%}
-        {%- assign pct = diff | times: 100 | divided_by: product.compare_at_price -%}
-        <span class="mm-pill-badge" style="margin-bottom:12px;">{{ pct }}% OFF</span>
-      {%- endif -%}
-
-      <h1 style="margin:0;font-size:38px;font-weight:500;line-height:1.12;">{{ product.title }}</h1>
-
-      <div class="mm-price" style="margin-top:12px;font-size:18px;">
-        <span>{{ current_variant.price | money }}</span>
+    <div class="mm-pdp-sticky">
+      <div>
+        {%- assign has_sale = false -%}
+        {%- assign pct = 0 -%}
         {%- if current_variant.compare_at_price > current_variant.price -%}
-          <span class="mm-price__compare">{{ current_variant.compare_at_price | money }}</span>
+          {%- assign has_sale = true -%}
+          {%- assign diff = current_variant.compare_at_price | minus: current_variant.price -%}
+          {%- assign pct = diff | times: 100 | divided_by: current_variant.compare_at_price -%}
         {%- endif -%}
+
+        <span
+          class="mm-pill-badge"
+          style="margin-bottom:10px;"
+          data-pdp-badge
+          {% unless has_sale %}hidden{% endunless %}
+        >
+          {{ pct }}% OFF
+        </span>
+
+        <div class="mm-pdp-header">
+          <h1 class="mm-pdp-title">{{ product.title | escape }}</h1>
+          <button
+            type="button"
+            class="mm-pdp-wishlist-btn"
+            aria-label="{{ 'general.accessibility.wishlist_add' | t }}"
+            aria-pressed="false"
+            data-wishlist-toggle="{{ product.handle }}"
+          >
+            {% render 'icon', name: 'heart' %}
+          </button>
+        </div>
+
+        <div class="mm-price mm-pdp-price">
+          <span data-pdp-price>{{ current_variant.price | money }}</span>
+          <span
+            class="mm-price__compare"
+            data-pdp-compare
+            {% unless has_sale %}hidden{% endunless %}
+          >
+            {{ current_variant.compare_at_price | money }}
+          </span>
+        </div>
       </div>
 
       {%- if product.description != blank -%}
-        <div style="margin-top:20px;font-size:16px;line-height:1.45;color:rgba(23,23,23,0.8);">
+        <div class="mm-pdp-desc">
           {{ product.description }}
         </div>
       {%- endif -%}
 
-      {%- form 'product', product, style: 'margin-top:24px;' -%}
-        <input type="hidden" name="id" value="{{ current_variant.id }}" id="mm-pdp-variant-id">
+      {%- form 'product', product, style: 'display:flex;flex-direction:column;gap:16px;' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-input>
 
         {%- unless product.has_only_default_variant -%}
           {%- for option in product.options_with_values -%}
-            <div style="margin-bottom:16px;">
-              <label for="Option-{{ forloop.index }}" style="display:block;font-size:14px;font-weight:600;margin-bottom:8px;">
-                {{ option.name }}
+            <div>
+              <label
+                for="Option-{{ section.id }}-{{ forloop.index }}"
+                style="display:block;font-size:14px;font-weight:500;margin-bottom:8px;color:var(--color-ink);"
+              >
+                {{ option.name | escape }}
               </label>
               <select
-                id="Option-{{ forloop.index }}"
+                id="Option-{{ section.id }}-{{ forloop.index }}"
                 class="mm-select mm-select--full"
-                onchange="document.getElementById('mm-pdp-variant-id').value=this.options[this.selectedIndex].dataset.variantId || '{{ current_variant.id }}'"
+                data-pdp-option
               >
                 {%- for value in option.values -%}
                   <option
                     value="{{ value | escape }}"
-                    data-variant-id="{{ value.variant.id }}"
                     {% if option.selected_value == value %}selected{% endif %}
                   >
-                    {{ value }}
+                    {{ value | escape }}
                   </option>
                 {%- endfor -%}
               </select>
@@ -69,46 +142,163 @@
           {%- endfor -%}
         {%- endunless -%}
 
-        <button
-          type="button"
-          class="mm-btn mm-btn--primary"
-          style="width:100%;"
-          data-add-to-cart
-          data-variant-id="{{ current_variant.id }}"
-          {% unless current_variant.available %}disabled{% endunless %}
-        >
-          {%- if current_variant.available -%}
-            {{ 'products.product.add_to_cart_full' | t }}
-          {%- else -%}
-            {{ 'products.product.sold_out' | t }}
-          {%- endif -%}
-        </button>
+        <div class="mm-pdp-purchase-row">
+          <div class="mm-pdp-qty" aria-label="Quantity">
+            <button
+              type="button"
+              class="mm-pdp-qty__btn"
+              aria-label="Decrease quantity"
+              data-pdp-qty-minus
+            >
+              −
+            </button>
+            <span class="mm-pdp-qty__val" data-pdp-qty-val>1</span>
+            <button
+              type="button"
+              class="mm-pdp-qty__btn"
+              aria-label="Increase quantity"
+              data-pdp-qty-plus
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="mm-btn mm-btn--primary"
+            style="flex:1 1 auto;height:48px;"
+            data-add-to-cart
+            data-variant-id="{{ current_variant.id }}"
+            data-quantity="1"
+            data-label-add="{{ 'products.product.add_to_cart_full' | t | escape }}"
+            data-label-sold="{{ 'products.product.sold_out' | t | escape }}"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {%- if current_variant.available -%}
+              {{ 'products.product.add_to_cart_full' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        </div>
       {%- endform -%}
 
-      {%- if settings.show_quantity_deals -%}
+      {%- if settings.show_quantity_deals and section.settings.show_quantity_deals -%}
+        {%- assign tier1_price = current_variant.price | times: 95 | divided_by: 100 -%}
+        {%- assign tier2_price = current_variant.price | times: 90 | divided_by: 100 -%}
+        {%- assign tier3_price = current_variant.price | times: 85 | divided_by: 100 -%}
         <div class="mm-pdp-tiers">
-          <strong>Save more on quantity deals</strong>
-          <span>Buy 3 items to get 5% off</span>
-          <span>Buy 5 items to get 10% off</span>
-          <span>Buy 10 or more for 15% off</span>
+          <h2 class="mm-pdp-tiers__title">{{ section.settings.deals_heading | default: 'Save more on quantity deals' | escape }}</h2>
+          <div class="mm-pdp-tiers__list">
+            <div class="mm-pdp-tiers__row">
+              <span>Buy 3 items to get 5% off</span>
+              <span class="mm-pdp-tiers__unit" data-pdp-tier-discount="5">{{ tier1_price | money }} / ea</span>
+            </div>
+            <div class="mm-pdp-tiers__row">
+              <span>Buy 5 items to get 10% off</span>
+              <span class="mm-pdp-tiers__unit" data-pdp-tier-discount="10">{{ tier2_price | money }} / ea</span>
+            </div>
+            <div class="mm-pdp-tiers__row">
+              <span>Buy 10+ items to get 15% off</span>
+              <span class="mm-pdp-tiers__unit" data-pdp-tier-discount="15">{{ tier3_price | money }} / ea</span>
+            </div>
+          </div>
         </div>
       {%- endif -%}
 
       <div class="mm-pdp-sidebar-card">
-        <h3 style="margin:0 0 12px;font-size:16px;font-weight:600;">Product details</h3>
-        <ul class="mm-product-card__specs" style="margin:0;padding:0;border:0;">
-          <li>{% render 'icon', name: 'open-flat' %}<span>Opens 180º flat</span></li>
-          <li>{% render 'icon', name: 'weight' %}<span>100–200 gsm European FSC paper</span></li>
-          <li>{% render 'icon', name: 'pages' %}<span>Crafted locally in Portugal</span></li>
+        <ul class="mm-pdp-highlights">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'highlight' -%}
+              {%- assign hl_text = block.settings.text -%}
+              {%- if block.settings.icon == 'shipping' and hl_text == blank -%}
+                {%- assign hl_text = 'Free shipping in EU over €' | append: shipping_threshold -%}
+              {%- endif -%}
+              <li {{ block.shopify_attributes }}>
+                {% render 'icon', name: block.settings.icon %}
+                <span>{{ hl_text | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- else -%}
+            <li>
+              {% render 'icon', name: 'craft' %}
+              <span>Crafted locally</span>
+            </li>
+            <li>
+              {% render 'icon', name: 'shipping' %}
+              <span>Free shipping in EU over €{{ shipping_threshold }}</span>
+            </li>
+            <li>
+              {% render 'icon', name: 'verified' %}
+              <span>Minimalist stoneware &amp; glaze</span>
+            </li>
+          {%- endfor -%}
         </ul>
       </div>
     </div>
   </div>
+
+  {%- unless product.has_only_default_variant -%}
+    <script type="application/json" data-pdp-variants>
+      {{ product.variants | json }}
+    </script>
+  {%- endunless -%}
 </section>
 
 {% schema %}
 {
   "name": "Product Detail",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_quantity_deals",
+      "label": "Show quantity deals box",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "deals_heading",
+      "label": "Quantity deals heading",
+      "default": "Save more on quantity deals"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Product highlight",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "craft",
+          "options": [
+            { "value": "craft", "label": "Craft / Tools" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "verified", "label": "Verified / Quality" },
+            { "value": "open-flat", "label": "Open flat" },
+            { "value": "weight", "label": "Paper weight" },
+            { "value": "pages", "label": "Pages" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Crafted locally"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Detail",
+      "blocks": [
+        { "type": "highlight", "settings": { "icon": "craft", "text": "Crafted locally" } },
+        { "type": "highlight", "settings": { "icon": "shipping", "text": "Free shipping in EU over €100" } },
+        { "type": "highlight", "settings": { "icon": "verified", "text": "Minimalist stoneware & glaze" } }
+      ]
+    }
+  ]
 }
 {% endschema %}

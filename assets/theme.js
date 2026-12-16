@@ -183,6 +183,7 @@
       const variantId = addBtn.getAttribute('data-variant-id');
       if (!variantId) return;
 
+      const qty = Math.max(1, parseInt(addBtn.getAttribute('data-quantity') || '1', 10) || 1);
       const originalText = addBtn.textContent;
       addBtn.disabled = true;
       addBtn.textContent = 'Adding...';
@@ -191,7 +192,7 @@
         const res = await fetch('/cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ id: Number(variantId), quantity: 1 }),
+          body: JSON.stringify({ id: Number(variantId), quantity: qty }),
         });
         if (!res.ok) throw new Error('Cart add failed');
         await refreshCartDrawer();
@@ -487,6 +488,132 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     10. Product Detail Page (Gallery Thumbs, Qty Stepper, Variants, Recs)
+     -------------------------------------------------------------------------- */
+  function initProductPage() {
+    const pdpRoot = document.querySelector('[data-pdp-root]');
+    if (pdpRoot) {
+      const items = pdpRoot.querySelectorAll('[data-pdp-media-item]');
+      const thumbs = pdpRoot.querySelectorAll('[data-pdp-thumb]');
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const idx = thumb.getAttribute('data-pdp-thumb');
+          items.forEach((item) => {
+            item.classList.toggle('is-active', item.getAttribute('data-pdp-media-item') === idx);
+          });
+          thumbs.forEach((btn) => {
+            btn.classList.toggle('is-active', btn === thumb);
+          });
+        });
+      });
+
+      const qtyVal = pdpRoot.querySelector('[data-pdp-qty-val]');
+      const qtyMinus = pdpRoot.querySelector('[data-pdp-qty-minus]');
+      const qtyPlus = pdpRoot.querySelector('[data-pdp-qty-plus]');
+      const addBtn = pdpRoot.querySelector('[data-add-to-cart]');
+      let qty = 1;
+
+      function syncQty() {
+        if (qtyVal) qtyVal.textContent = String(qty);
+        if (addBtn) addBtn.setAttribute('data-quantity', String(qty));
+      }
+
+      if (qtyMinus) {
+        qtyMinus.addEventListener('click', () => {
+          if (qty > 1) {
+            qty -= 1;
+            syncQty();
+          }
+        });
+      }
+
+      if (qtyPlus) {
+        qtyPlus.addEventListener('click', () => {
+          qty += 1;
+          syncQty();
+        });
+      }
+
+      const variantsJsonEl = pdpRoot.querySelector('[data-pdp-variants]');
+      const optionSelects = pdpRoot.querySelectorAll('[data-pdp-option]');
+      if (variantsJsonEl && optionSelects.length) {
+        let variants = [];
+        try {
+          variants = JSON.parse(variantsJsonEl.textContent || '[]');
+        } catch {}
+
+        const variantInput = pdpRoot.querySelector('[data-pdp-variant-input]');
+        const priceEl = pdpRoot.querySelector('[data-pdp-price]');
+        const compareEl = pdpRoot.querySelector('[data-pdp-compare]');
+        const badgeEl = pdpRoot.querySelector('[data-pdp-badge]');
+        const tierUnits = pdpRoot.querySelectorAll('[data-pdp-tier-discount]');
+
+        function updateVariant() {
+          const selected = Array.from(optionSelects).map((sel) => sel.value);
+          const match = variants.find((v) =>
+            selected.every((val, i) => v.options[i] === val)
+          );
+          if (!match) return;
+
+          if (variantInput) variantInput.value = String(match.id);
+          if (priceEl) priceEl.textContent = formatMoney(match.price);
+          if (compareEl) {
+            if (match.compare_at_price && match.compare_at_price > match.price) {
+              compareEl.textContent = formatMoney(match.compare_at_price);
+              compareEl.hidden = false;
+            } else {
+              compareEl.hidden = true;
+            }
+          }
+          if (badgeEl) {
+            if (match.compare_at_price && match.compare_at_price > match.price) {
+              const pct = Math.round(((match.compare_at_price - match.price) / match.compare_at_price) * 100);
+              badgeEl.textContent = pct + '% OFF';
+              badgeEl.hidden = false;
+            } else {
+              badgeEl.hidden = true;
+            }
+          }
+          tierUnits.forEach((el) => {
+            const disc = Number(el.getAttribute('data-pdp-tier-discount') || '0');
+            const discounted = Math.round(match.price * (1 - disc / 100));
+            el.textContent = formatMoney(discounted) + ' / ea';
+          });
+          if (addBtn) {
+            addBtn.setAttribute('data-variant-id', String(match.id));
+            addBtn.disabled = !match.available;
+            addBtn.textContent = match.available
+              ? (addBtn.getAttribute('data-label-add') || 'Add to cart')
+              : (addBtn.getAttribute('data-label-sold') || 'Sold out');
+          }
+        }
+
+        optionSelects.forEach((sel) => sel.addEventListener('change', updateVariant));
+      }
+    }
+
+    document.querySelectorAll('[data-product-recommendations]').forEach((section) => {
+      const url = section.getAttribute('data-url');
+      if (!url) return;
+      fetch(url)
+        .then((res) => (res.ok ? res.text() : ''))
+        .then((html) => {
+          if (!html) return;
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const nextGrid = doc.querySelector('[data-rec-grid]');
+          const curGrid = section.querySelector('[data-rec-grid]');
+          if (nextGrid && nextGrid.children.length > 0 && curGrid) {
+            curGrid.innerHTML = nextGrid.innerHTML;
+            initReveals();
+            initWishlist();
+          }
+        })
+        .catch(() => {});
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initReveals();
     initOverlays();
@@ -497,5 +624,6 @@
     initAccordions();
     initFormsAndCopy();
     initVideoDurations();
+    initProductPage();
   });
 })();
