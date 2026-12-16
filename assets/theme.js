@@ -196,12 +196,15 @@
         });
         if (!res.ok) throw new Error('Cart add failed');
         await refreshCartDrawer();
+        await refreshCartPageSection();
         addBtn.textContent = 'Added';
         setTimeout(() => {
           addBtn.textContent = originalText;
           addBtn.disabled = false;
         }, 900);
-        if (window.MM_openCartDrawer) window.MM_openCartDrawer();
+        if (window.MM_openCartDrawer && !document.querySelector('[data-cart-page-root]')) {
+          window.MM_openCartDrawer();
+        }
       } catch (err) {
         addBtn.textContent = originalText;
         addBtn.disabled = false;
@@ -220,8 +223,70 @@
           body: JSON.stringify({ line, quantity }),
         });
         await refreshCartDrawer();
+        await refreshCartPageSection();
       } catch (err) {
         // Ignore when static preview
+      }
+    });
+  }
+
+  async function refreshCartPageSection() {
+    const root = document.querySelector('[data-cart-page-root]');
+    if (!root) return;
+    const sectionId = root.getAttribute('data-section-id');
+    const cartUrl = root.getAttribute('data-cart-url') || '/cart';
+    if (!sectionId) return;
+    try {
+      const res = await fetch(cartUrl + '?section_id=' + encodeURIComponent(sectionId));
+      if (!res.ok) return;
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const nextRoot = doc.querySelector('[data-cart-page-root]');
+      if (nextRoot) {
+        root.innerHTML = nextRoot.innerHTML;
+      }
+    } catch {}
+  }
+
+  function initCartPage() {
+    document.addEventListener('click', async (e) => {
+      const changeBtn = e.target.closest('[data-cart-page-change]');
+      if (changeBtn) {
+        const line = Number(changeBtn.getAttribute('data-line'));
+        const quantity = Math.max(0, Number(changeBtn.getAttribute('data-quantity')));
+        const row = changeBtn.closest('[data-cart-line-row]');
+        if (row) row.classList.add('is-updating');
+        try {
+          const res = await fetch('/cart/change.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ line, quantity }),
+          });
+          if (res.ok) {
+            const cart = await res.json();
+            updateCartUI(cart);
+            await refreshCartPageSection();
+          }
+        } catch {
+          if (row) row.classList.remove('is-updating');
+        }
+        return;
+      }
+
+      const applyBtn = e.target.closest('[data-cart-discount-apply]');
+      if (applyBtn) {
+        const root = applyBtn.closest('[data-cart-page-root]');
+        const input = root ? root.querySelector('[data-cart-discount-input]') : null;
+        const feedback = root ? root.querySelector('[data-cart-discount-feedback]') : null;
+        const code = input ? input.value.trim() : '';
+        if (!code) {
+          if (feedback) {
+            feedback.textContent = 'Please enter a valid discount code.';
+            feedback.hidden = false;
+          }
+          return;
+        }
+        window.location.href = '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(window.location.pathname || '/cart');
       }
     });
   }
@@ -625,5 +690,6 @@
     initFormsAndCopy();
     initVideoDurations();
     initProductPage();
+    initCartPage();
   });
 })();
