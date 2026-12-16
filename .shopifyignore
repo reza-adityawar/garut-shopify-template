@@ -1,0 +1,6 @@
+README.md
+.gitignore
+.shopifyignore
+.git/
+*.zip
+*.DS_Store
