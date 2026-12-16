@@ -1,0 +1,176 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "garut-shopify",
+    "theme_version": "1.0.0",
+    "theme_author": "mishmash® Style Reference",
+    "theme_documentation_url": "https://mishmash.pt/",
+    "theme_support_url": "https://mishmash.pt/customer-support"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Achromatic Chrome"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink (Primary text & primary CTA)",
+        "default": "#171717"
+      },
+      {
+        "type": "color",
+        "id": "color_paper_white",
+        "label": "Paper White (Canvas & product cards)",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_bone",
+        "label": "Bone (Secondary card surface)",
+        "default": "#f2f2f2"
+      },
+      {
+        "type": "color",
+        "id": "color_ash",
+        "label": "Ash (Hairline borders & outlines)",
+        "default": "#e3e3e3"
+      },
+      {
+        "type": "color",
+        "id": "color_graphite",
+        "label": "Graphite (Strikethrough & subdued text)",
+        "default": "#a1a1a1"
+      },
+      {
+        "type": "color",
+        "id": "color_iron",
+        "label": "Iron (Captions & placeholders)",
+        "default": "#858585"
+      },
+      {
+        "type": "header",
+        "content": "2% Chromatic Punctuation"
+      },
+      {
+        "type": "color",
+        "id": "color_buttercream",
+        "label": "Buttercream (Editorial & newsletter surface)",
+        "default": "#f4debb"
+      },
+      {
+        "type": "color",
+        "id": "color_amber_tag",
+        "label": "Amber Tag (Sale badges & floating discount chip)",
+        "default": "#f9cb86"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "label": "Primary Font (Circular / Geometric Sans)",
+        "default": "plus_jakarta_sans_n4"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_family",
+        "label": "Custom Webfont Family Name (optional, e.g. Circular)",
+        "default": "Circular"
+      }
+    ]
+  },
+  {
+    "name": "Cart & Quantity Deals",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-over cart drawer",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": 100
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quantity_deals",
+        "label": "Show quantity discount tiers (3=5%, 5=10%, 10+=15%)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Floating Discount Chip",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_floating_chip",
+        "label": "Show floating 'WANT 15% OFF?' chip",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "floating_chip_label",
+        "label": "Floating chip label",
+        "default": "Want 15% off?"
+      },
+      {
+        "type": "text",
+        "id": "discount_modal_title",
+        "label": "Discount modal headline",
+        "default": "Get 15% off your first order."
+      },
+      {
+        "type": "text",
+        "id": "discount_modal_subtitle",
+        "label": "Discount modal description",
+        "default": "Subscribe and unlock a discount when you make your first purchase. It is that simple."
+      },
+      {
+        "type": "text",
+        "id": "discount_code",
+        "label": "Welcome discount code",
+        "default": "MISHMASH15"
+      }
+    ]
+  },
+  {
+    "name": "Social Links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin_link",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "TikTok URL"
+      }
+    ]
+  }
+]

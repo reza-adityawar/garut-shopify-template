@@ -1,0 +1,270 @@
+<header class="mm-header-wrap">
+  <div class="mm-container">
+    <nav class="mm-navbar" aria-label="Primary navigation">
+      <div class="mm-navbar__left">
+        <button
+          type="button"
+          class="mm-btn--nav"
+          data-drawer-trigger="shop"
+          aria-expanded="false"
+          aria-controls="mm-shop-drawer"
+        >
+          Shop
+        </button>
+
+        {%- if section.settings.show_search -%}
+          <button
+            type="button"
+            class="mm-btn--nav"
+            data-drawer-trigger="search"
+            aria-expanded="false"
+            aria-controls="mm-search-drawer"
+          >
+            <span class="sr-only">{{ 'general.accessibility.open_search' | t }}</span>
+            {% render 'icon', name: 'search' %}
+            <span class="mm-search-label">Search</span>
+          </button>
+        {%- endif -%}
+      </div>
+
+      <a href="{{ routes.root_url }}" class="mm-navbar__logo" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 260 }}"
+            alt="{{ shop.name | escape }}"
+            width="128"
+            height="20"
+          >
+        {%- else -%}
+          <span>{{ section.settings.logo_text | default: 'garut' | escape }}</span>
+        {%- endif -%}
+      </a>
+
+      <div class="mm-navbar__right">
+        {%- if section.settings.show_wishlist -%}
+          <a href="{{ routes.all_products_collection_url }}#wishlist" class="mm-icon-btn" aria-label="Wishlist">
+            {% render 'icon', name: 'heart' %}
+            <span class="mm-count-badge" data-wishlist-count data-count="0">0</span>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="mm-icon-btn" aria-label="Account">
+            {% render 'icon', name: 'account' %}
+          </a>
+        {%- elsif section.settings.show_account -%}
+          <a href="{{ routes.account_login_url | default: '/account' }}" class="mm-icon-btn" aria-label="Account">
+            {% render 'icon', name: 'account' %}
+          </a>
+        {%- endif -%}
+
+        <a
+          href="{{ routes.cart_url }}"
+          class="mm-icon-btn"
+          aria-label="{{ 'general.accessibility.open_cart' | t }}"
+          data-open-cart
+        >
+          {% render 'icon', name: 'bag' %}
+          <span class="mm-count-badge" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slide-down Shop Mega-Drawer -->
+  <div id="mm-shop-drawer" class="mm-nav-drawer" role="region" aria-label="Shop menu">
+    <div class="mm-container mm-nav-drawer__inner">
+      <div class="mm-mega-grid">
+        <div>
+          <p class="mm-mega-col__title">Shop by</p>
+          <ul class="mm-mega-col__list">
+            {%- if section.settings.shop_by_menu != blank -%}
+              {%- for link in linklists[section.settings.shop_by_menu].links -%}
+                <li><a href="{{ link.url }}" class="mm-mega-col__link">{{ link.title }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              <li><a href="{{ routes.all_products_collection_url }}" class="mm-mega-col__link">Shop all</a></li>
+              <li><a href="{{ routes.collections_url }}/new-arrivals" class="mm-mega-col__link">New arrivals</a></li>
+              <li><a href="{{ routes.collections_url }}/bestsellers" class="mm-mega-col__link">Bestsellers</a></li>
+              <li><a href="{{ routes.collections_url }}/sale" class="mm-mega-col__link">Sale</a></li>
+              <li><a href="{{ routes.all_products_collection_url }}" class="mm-mega-col__link">Gift card</a></li>
+            {%- endif -%}
+          </ul>
+        </div>
+
+        <div>
+          <p class="mm-mega-col__title">Products</p>
+          <ul class="mm-mega-col__list">
+            {%- if section.settings.products_menu != blank -%}
+              {%- for link in linklists[section.settings.products_menu].links -%}
+                <li><a href="{{ link.url }}" class="mm-mega-col__link">{{ link.title }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              <li><a href="{{ routes.collections_url }}/planners" class="mm-mega-col__link">Planners</a></li>
+              <li><a href="{{ routes.collections_url }}/notebooks" class="mm-mega-col__link">Notebooks</a></li>
+              <li><a href="{{ routes.collections_url }}/log-collection" class="mm-mega-col__link">Log Collection</a></li>
+              <li><a href="{{ routes.collections_url }}/stickers" class="mm-mega-col__link">Stickers</a></li>
+              <li><a href="{{ routes.collections_url }}/writing" class="mm-mega-col__link">Writing</a></li>
+              <li><a href="{{ routes.collections_url }}/accessories" class="mm-mega-col__link">Accessories</a></li>
+            {%- endif -%}
+          </ul>
+        </div>
+
+        <div>
+          <p class="mm-mega-col__title">Featured</p>
+          <div class="mm-mega-cards">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'featured_card' -%}
+                <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="mm-mega-card" {{ block.shopify_attributes }}>
+                  <div class="mm-mega-card__media">
+                    {%- if block.settings.image != blank -%}
+                      <img src="{{ block.settings.image | image_url: width: 420 }}" alt="{{ block.settings.title | escape }}" width="420" height="315" loading="lazy">
+                    {%- endif -%}
+                  </div>
+                  <p class="mm-mega-card__title">{{ block.settings.title }}</p>
+                  {%- if block.settings.subtitle != blank -%}
+                    <p class="mm-mega-card__sub">{{ block.settings.subtitle }}</p>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-deals-strip">
+        <span class="mm-deals-strip__item">Save on quantity (up to 15% off)</span>
+        <span class="mm-deals-strip__item">Free shipping over €{{ settings.free_shipping_threshold | default: 100 }}</span>
+        <span class="mm-deals-strip__item">Crafted in Portugal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-down Predictive Search Drawer -->
+  <div id="mm-search-drawer" class="mm-nav-drawer" role="region" aria-label="Search store">
+    <div class="mm-container mm-nav-drawer__inner">
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:12px;align-items:center;max-width:680px;">
+        <input type="hidden" name="type" value="product">
+        <label for="mm-predictive-input" class="sr-only">{{ 'general.search.placeholder' | t }}</label>
+        <input
+          id="mm-predictive-input"
+          type="search"
+          name="q"
+          class="mm-input"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          autocomplete="off"
+        >
+        <button type="submit" class="mm-btn mm-btn--primary">
+          {{ 'general.search.submit' | t }}
+        </button>
+      </form>
+
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span style="font-size:13px;color:var(--color-iron);margin-right:6px;">{{ 'general.search.popular_links' | t }}:</span>
+        <a href="{{ routes.search_url }}?q=Planners&type=product" class="mm-filter-pill">Planners</a>
+        <a href="{{ routes.all_products_collection_url }}" class="mm-filter-pill">Bestsellers</a>
+        <a href="{{ routes.search_url }}?q=Notebook&type=product" class="mm-filter-pill">Notebooks</a>
+        <a href="{{ routes.search_url }}?q=Accessories&type=product" class="mm-filter-pill">Accessories</a>
+      </div>
+
+      <div id="mm-predictive-results" style="margin-top:24px;"></div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Wordmark logo image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Wordmark text (when no logo image)",
+      "default": "garut"
+    },
+    {
+      "type": "link_list",
+      "id": "shop_by_menu",
+      "label": "'Shop by' menu column"
+    },
+    {
+      "type": "link_list",
+      "id": "products_menu",
+      "label": "'Products' menu column"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search trigger",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Account icon",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_card",
+      "name": "Mega-menu featured card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "2027 Planner"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Notes · Frames · Time-block"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header",
+      "blocks": [
+        {
+          "type": "featured_card",
+          "settings": { "title": "2027 Planner", "subtitle": "Dusty Pink · Midnight Blue · Olive" }
+        },
+        {
+          "type": "featured_card",
+          "settings": { "title": "Log Collection", "subtitle": "Modular & Refillable" }
+        },
+        {
+          "type": "featured_card",
+          "settings": { "title": "Naked Notebook", "subtitle": "Opens 180° flat" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

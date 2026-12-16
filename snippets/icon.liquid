@@ -1,0 +1,66 @@
+{%- case name -%}
+  {%- when 'search' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="7.5" cy="7" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M11.7 11.3L14.7 14.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </svg>
+  {%- when 'close' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+    </svg>
+  {%- when 'heart' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 13.7C8 13.7 2 9.9 2 5.7C2 3.8 3.5 2.3 5.3 2.3C6.4 2.3 7.4 2.9 8 3.8C8.6 2.9 9.6 2.3 10.7 2.3C12.5 2.3 14 3.8 14 5.7C14 9.9 8 13.7 8 13.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+  {%- when 'bag' -%}
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M4.2 6.5H15.8L16.7 16.8H3.3L4.2 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M7.1 6.5V5.3C7.1 3.7 8.4 2.4 10 2.4C11.6 2.4 12.9 3.7 12.9 5.3V6.5" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  {%- when 'account' -%}
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="6.6" r="3.1" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M4 16.6C4.7 13.7 7.1 12 10 12C12.9 12 15.3 13.7 16 16.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  {%- when 'chevron-down' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M12 6L8 10L4 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  {%- when 'arrow-left' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- when 'arrow-right' -%}
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- when 'open-flat' -%}
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M3 6.5C6.5 6.5 9.8 7.6 12 9.4C14.2 7.6 17.5 6.5 21 6.5V18.5C17.5 18.5 14.2 19.3 12 20.8C9.8 19.3 6.5 18.5 3 18.5V6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 9.4V20.8" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+  {%- when 'weight' -%}
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 10H16M8 14H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  {%- when 'pages' -%}
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <rect x="6" y="4" width="12" height="16" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M4 7V18.5C4 19.3 4.7 20 5.5 20H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  {%- when 'shape-circle' -%}
+    <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="20" fill="{{ color | default: 'currentColor' }}"/>
+    </svg>
+  {%- when 'shape-cloud' -%}
+    <svg aria-hidden="true" width="84" height="38" viewBox="0 0 87 40" fill="none">
+      <circle cx="20" cy="20" r="20" fill="{{ color | default: 'currentColor' }}"/>
+      <circle cx="44" cy="20" r="20" fill="{{ color | default: 'currentColor' }}"/>
+      <circle cx="67" cy="20" r="20" fill="{{ color | default: 'currentColor' }}"/>
+    </svg>
+  {%- when 'shape-flower' -%}
+    <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C15.0734 0 17.877 1.15541 20 3.05558C22.123 1.15541 24.9266 0 28 0C34.6274 0 40 5.37258 40 12C40 15.0734 38.8446 17.877 36.9444 20C38.8446 22.123 40 24.9266 40 28C40 34.6274 34.6274 40 28 40C24.9266 40 22.123 38.8446 20 36.9444C17.877 38.8446 15.0734 40 12 40C5.37258 40 0 34.6274 0 28C0 24.9266 1.15541 22.123 3.05558 20C1.15541 17.877 0 15.0734 0 12C0 5.37258 5.37258 0 12 0Z" fill="{{ color | default: 'currentColor' }}"/>
+    </svg>
+{%- endcase -%}

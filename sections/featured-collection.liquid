@@ -1,0 +1,104 @@
+<section class="mm-container mm-section" data-reveal>
+  <div class="mm-section-head">
+    <h2 class="mm-section-head__title">{{ section.settings.heading | default: 'New arrivals' | escape }}</h2>
+    {%- if section.settings.cta_label != blank -%}
+      <a
+        href="{{ section.settings.collection.url | default: section.settings.cta_link | default: routes.all_products_collection_url }}"
+        class="mm-btn mm-btn--ghost"
+      >
+        {{ section.settings.cta_label | escape }}
+        {% render 'icon', name: 'arrow-right' %}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="mm-product-grid">
+    {%- assign target_collection = section.settings.collection -%}
+    {%- if target_collection != blank and target_collection.products_count > 0 -%}
+      {%- for product in target_collection.products limit: section.settings.products_to_show -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {%- assign fb_handle = block.settings.title | handleize -%}
+        <div {{ block.shopify_attributes }}>
+          {% render 'product-card',
+            fallback_title: block.settings.title,
+            fallback_handle: fb_handle,
+            subtitle: block.settings.subtitle,
+            fallback_price: block.settings.price,
+            fallback_compare_price: block.settings.compare_price,
+            badge_label: block.settings.badge_label,
+            fallback_image: block.settings.image_url,
+            fallback_url: block.settings.link
+          %}
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Fallback link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder_product",
+      "name": "Placeholder item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "2027 Planner" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Notes · Dusty Pink" },
+        { "type": "text", "id": "price", "label": "Price", "default": "€24.00" },
+        { "type": "text", "id": "compare_price", "label": "Compare-at price" },
+        { "type": "text", "id": "badge_label", "label": "Badge (e.g. 30%)" },
+        { "type": "text", "id": "image_url", "label": "Fallback image URL" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection Grid",
+      "blocks": [
+        { "type": "placeholder_product", "settings": { "title": "2027 Planner", "subtitle": "Time-block · Olive Green", "price": "€24.00", "badge_label": "New" } },
+        { "type": "placeholder_product", "settings": { "title": "2027 Wall Planner", "subtitle": "Portrait · 200 gsm", "price": "€18.00" } },
+        { "type": "placeholder_product", "settings": { "title": "Snug Book Cover", "subtitle": "mishmash × merge", "price": "€28.00", "compare_price": "€40.00", "badge_label": "30%" } },
+        { "type": "placeholder_product", "settings": { "title": "Clear Bag", "subtitle": "Multi Strap · Yellow Bloom", "price": "€22.00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

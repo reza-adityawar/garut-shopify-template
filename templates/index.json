@@ -1,0 +1,269 @@
+{
+  "sections": {
+    "editorial_showcase": {
+      "type": "editorial-showcase",
+      "settings": {},
+      "blocks": {
+        "hero": {
+          "type": "hero_banner",
+          "settings": {
+            "image_asset": "hero-garut.jpg",
+            "bg_color": "#ffffff",
+            "cta_label": "Shop now"
+          }
+        },
+        "log_collection": {
+          "type": "category_card",
+          "settings": {
+            "image_asset": "log-collection-garut.jpg",
+            "bg_color": "#dfded6",
+            "badge_label": "BESTSELLER",
+            "badge_color": "#f9cb86",
+            "title": "Log Collection",
+            "subtitle": "New colors.",
+            "price_label": "From €8.00",
+            "cta_label": "Shop now"
+          }
+        },
+        "accessories": {
+          "type": "category_card",
+          "settings": {
+            "image_asset": "accessories-garut.jpg",
+            "bg_color": "#dfded6",
+            "title": "Accessories",
+            "subtitle": "The final touch.",
+            "price_label": "From €6.00",
+            "cta_label": "Shop now"
+          }
+        },
+        "newsletter_15": {
+          "type": "newsletter_card",
+          "settings": {
+            "fallback_image_url": "https://a2.storyblok.com/f/224535/2000x2667/b7075fb673/home-page-banner-50-off-bfcm.png/m/0x0/",
+            "bg_color": "#f4debb",
+            "badge_label": "15%",
+            "title": "Get 15% off your first order.",
+            "description": "Subscribe and unlock a discount when you make your first purchase. It is that simple.",
+            "claim_label": "Claim your exclusive offer",
+            "cta_label": "Join now"
+          }
+        }
+      },
+      "block_order": ["hero", "log_collection", "accessories", "newsletter_15"]
+    },
+    "editorial_statement": {
+      "type": "editorial-statement",
+      "settings": {},
+      "blocks": {
+        "t1": { "type": "plain_text", "settings": { "text": "Crafted by garut, built for" } },
+        "a1": { "type": "accent_link", "settings": { "keyword": "mindful", "shape": "circle", "dot_color": "#f4debb" } },
+        "t2": { "type": "plain_text", "settings": { "text": "makers and quiet thinkers. From our studio desk to your" } },
+        "a2": { "type": "accent_link", "settings": { "keyword": "daily rituals", "shape": "cloud", "dot_color": "#9cdac8" } },
+        "t3": { "type": "plain_text", "settings": { "text": "— paper goods designed to last. Explore our favorite" } },
+        "a3": { "type": "accent_link", "settings": { "keyword": "essentials!", "shape": "flower", "dot_color": "#f9cb86" } }
+      },
+      "block_order": ["t1", "a1", "t2", "a2", "t3", "a3"]
+    },
+    "spotted_carousel": {
+      "type": "social-proof-carousel",
+      "settings": {
+        "heading": "You've been spotted."
+      },
+      "blocks": {
+        "sp1": {
+          "type": "story_card",
+          "settings": {
+            "video_asset": "spotted-1.mp4",
+            "loop_duration": "87.93"
+          }
+        },
+        "sp2": {
+          "type": "story_card",
+          "settings": {
+            "video_asset": "spotted-2.mp4",
+            "loop_duration": "9.26"
+          }
+        },
+        "sp3": {
+          "type": "story_card",
+          "settings": {
+            "video_asset": "spotted-3.mp4",
+            "loop_duration": "135.37"
+          }
+        },
+        "sp4": {
+          "type": "story_card",
+          "settings": {
+            "video_asset": "spotted-4.mp4",
+            "loop_duration": "8.43"
+          }
+        },
+        "sp5": {
+          "type": "story_card",
+          "settings": {
+            "fallback_image_url": "https://rosafadev.myshopify.com/cdn/shop/products/2.jpg?v=1624565439&width=720",
+            "fallback_image_url_2": "https://rosafadev.myshopify.com/cdn/shop/products/30.jpg?v=1624565454&width=720",
+            "alt": "Garut featured products"
+          }
+        }
+      },
+      "block_order": ["sp1", "sp2", "sp3", "sp4", "sp5"]
+    },
+    "notebook_comparison": {
+      "type": "notebook-comparison",
+      "settings": {
+        "heading": "Which notebook are you?",
+        "cta_label": "Shop notebooks"
+      },
+      "blocks": {
+        "naked": {
+          "type": "notebook_card",
+          "settings": {
+            "fallback_image_url": "https://a.storyblok.com/f/224535/969x970/fd02a89c65/naked-mishmash-2-1-1.jpg",
+            "title": "Naked",
+            "subtitle": "No-WiFi required.",
+            "spec_1": "Opens 180º flat",
+            "spec_2": "100 gsm paper",
+            "spec_3": "Up to 320 pages",
+            "price_label": "From €14.00"
+          }
+        },
+        "tabbed": {
+          "type": "notebook_card",
+          "settings": {
+            "fallback_image_url": "https://a.storyblok.com/f/224535/1000x1000/748cd8fc8d/tabbed-mishmash-7.jpg",
+            "title": "Tabbed",
+            "subtitle": "Multitasking marvel.",
+            "spec_1": "Opens flat",
+            "spec_2": "100 gsm paper",
+            "spec_3": "160 pages",
+            "price_label": "From €16.00"
+          }
+        },
+        "log_refill": {
+          "type": "notebook_card",
+          "settings": {
+            "fallback_image_url": "https://a.storyblok.com/f/224535/1000x1000/fb78e05824/log-cover-2026-mishmash-8.jpg",
+            "title": "Log Refill",
+            "subtitle": "Build it your way.",
+            "spec_1": "Up to 4 Refills",
+            "spec_2": "100-200 gsm paper",
+            "spec_3": "Up to 80 pages",
+            "price_label": "From €8.00"
+          }
+        }
+      },
+      "block_order": ["naked", "tabbed", "log_refill"]
+    },
+    "loving_carousel": {
+      "type": "social-proof-carousel",
+      "settings": {
+        "heading": "They’re loving our products."
+      },
+      "blocks": {
+        "lv1": {
+          "type": "story_card",
+          "settings": {
+            "fallback_image_url": "https://cdn.shopify.com/s/files/1/0489/4366/1221/files/testi-1_423e6bf8-2309-46b0-b63c-b8f9eae9e671.jpg?v=1781176068",
+            "quote": "Simple silhouettes and calm studio tones — fits effortlessly into our daily workspace.",
+            "author": "Raka P. · Bandung"
+          }
+        },
+        "lv2": {
+          "type": "story_card",
+          "settings": {
+            "fallback_image_url": "https://cdn.shopify.com/s/files/1/0489/4366/1221/files/testi-2.jpg?v=1781176182",
+            "quote": "Solid materials and clean finishing. Even the unboxing feels thoughtful and deliberate.",
+            "author": "Nadia S. · Jakarta"
+          }
+        },
+        "lv3": {
+          "type": "story_card",
+          "settings": {
+            "fallback_image_url": "https://cdn.shopify.com/s/files/1/0489/4366/1221/files/testi-3.jpg?v=1781176193",
+            "quote": "Understated design that works quietly every day without any visual clutter.",
+            "author": "Clara H. · Surabaya"
+          }
+        },
+        "lv4": {
+          "type": "story_card",
+          "settings": {
+            "fallback_image_url": "https://cdn.shopify.com/s/files/1/0489/4366/1221/files/testi-4.jpg?v=1781189780",
+            "quote": "My third order from garut — consistent quality and reliable shipping every time.",
+            "author": "Kevin T. · Bali"
+          }
+        }
+      },
+      "block_order": ["lv1", "lv2", "lv3", "lv4"]
+    },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "New arrivals",
+        "products_to_show": 4,
+        "cta_label": "Shop now"
+      },
+      "blocks": {
+        "na1": {
+          "type": "placeholder_product",
+          "settings": {
+            "title": "2027 Planner",
+            "subtitle": "Time-block · Olive Green",
+            "price": "€24.00",
+            "badge_label": "New",
+            "image_url": "https://a.storyblok.com/f/224535/1900x1224/b47d79da10/banner-shop-planners-gifting-2026-1.jpg"
+          }
+        },
+        "na2": {
+          "type": "placeholder_product",
+          "settings": {
+            "title": "Snug Book Cover",
+            "subtitle": "mishmash × merge",
+            "price": "€28.00",
+            "compare_price": "€40.00",
+            "badge_label": "30%",
+            "image_url": "https://a.storyblok.com/f/224535/1900x1224/88b4b3b8c9/banner-shop-snug-book-cover-1-1.jpg"
+          }
+        },
+        "na3": {
+          "type": "placeholder_product",
+          "settings": {
+            "title": "Log Refill — 2027 Planner",
+            "subtitle": "100 gsm · 80 pages",
+            "price": "€8.00",
+            "image_url": "https://a.storyblok.com/f/224535/1000x1334/93e6b2c5f2/log-refill-2027-planner-mishmash-2026-2.jpg"
+          }
+        },
+        "na4": {
+          "type": "placeholder_product",
+          "settings": {
+            "title": "Naked Notebook",
+            "subtitle": "Plain · 100 gsm",
+            "price": "€14.00",
+            "image_url": "https://a.storyblok.com/f/224535/1760x1986/de3804c169/layout-naked-2025-plain.jpg"
+          }
+        }
+      },
+      "block_order": ["na1", "na2", "na3", "na4"]
+    },
+    "newsletter_banner": {
+      "type": "newsletter-banner",
+      "settings": {
+        "bg_color": "#f2f2f2",
+        "heading": "Get 15% off your order today.",
+        "description": "Subscribe and unlock a discount when you make your first purchase.",
+        "button_label": "Join now",
+        "image_asset": "footer-garut-box.jpg"
+      }
+    }
+  },
+  "order": [
+    "editorial_showcase",
+    "editorial_statement",
+    "spotted_carousel",
+    "notebook_comparison",
+    "loving_carousel",
+    "new_arrivals",
+    "newsletter_banner"
+  ]
+}

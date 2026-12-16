@@ -1,0 +1,169 @@
+<footer class="mm-footer">
+  <div class="mm-container mm-footer__inner">
+    <div class="mm-footer__top">
+      <div class="mm-footer__brand">
+        <a href="{{ routes.root_url }}" class="mm-navbar__logo" aria-label="{{ shop.name | escape }}">
+          {%- if section.settings.logo != blank -%}
+            <img src="{{ section.settings.logo | image_url: width: 220 }}" alt="{{ shop.name | escape }}" width="96" height="16">
+          {%- else -%}
+            <span>mishmash<sup style="font-size:10px;font-weight:600;vertical-align:super;">®</sup></span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <div class="mm-footer__cols">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_column' -%}
+            <div class="mm-footer__col" {{ block.shopify_attributes }}>
+              <button
+                type="button"
+                class="mm-footer__col-toggle"
+                data-accordion-toggle
+                aria-expanded="false"
+                aria-controls="mm-footer-col-{{ forloop.index }}"
+              >
+                <span>{{ block.settings.heading | escape }}</span>
+                {% render 'icon', name: 'chevron-down' %}
+              </button>
+
+              <ul
+                id="mm-footer-col-{{ forloop.index }}"
+                class="mm-footer__links"
+                data-collapsed="true"
+              >
+                {%- if block.settings.menu != blank -%}
+                  {%- for link in linklists[block.settings.menu].links -%}
+                    <li><a href="{{ link.url }}" class="mm-footer__link">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- assign lines = block.settings.fallback_links | newline_to_br | split: '<br />' -%}
+                  {%- for line in lines -%}
+                    {%- assign trimmed = line | strip -%}
+                    {%- if trimmed != blank -%}
+                      {%- assign pair = trimmed | split: '|' -%}
+                      <li><a href="{{ pair[1] | default: '#' | strip }}" class="mm-footer__link">{{ pair[0] | strip }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="mm-footer__bottom">
+      <div class="mm-footer__legal">
+        <span>&copy; {{ shop.name }} {{ 'now' | date: '%Y' }}</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/policies/privacy-policy">Privacy Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/policies/terms-of-service">Terms and Conditions</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/pages/cookie-policy">Cookie Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/pages/customer-support">Customer Support</a>
+      </div>
+
+      {%- if section.settings.show_social -%}
+        <div class="mm-footer__social" aria-label="Social media">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          {%- endif -%}
+          {%- if settings.social_pinterest_link != blank -%}
+            <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener" aria-label="Pinterest">PI</a>
+          {%- endif -%}
+          {%- if settings.social_linkedin_link != blank -%}
+            <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+          {%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}
+            <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer wordmark logo (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Link column",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column header",
+          "default": "Product"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify navigation menu"
+        },
+        {
+          "type": "textarea",
+          "id": "fallback_links",
+          "label": "Fallback links (Label|/url per line)",
+          "default": "Shop|/collections/all\nPremium Paper|/pages/paper\nTesting Pens|/pages/pens\nPaper Layouts|/pages/layouts"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Product",
+            "fallback_links": "Shop|/collections/all\nPremium Paper|/pages/paper\nTesting Pens|/pages/pens\nPaper Layouts|/pages/layouts"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Business",
+            "fallback_links": "100% Custom|/pages/custom-notebooks\nPersonalization|/pages/personalization\nCustom Pens|/pages/custom-pens\nSample Shop|/collections/sample-shop"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Brand",
+            "fallback_links": "About Us|/pages/about-us\nBlog|/blogs/journal\nBrand Assets|/pages/brand-assets\nNewsletter|/pages/newsletter\nRetailers|/pages/retailers"
+          }
+        },
+        {
+          "type": "link_column",
+          "settings": {
+            "heading": "Support",
+            "fallback_links": "Customer Support|/pages/customer-support\nReturns & Exchanges|/pages/returns-and-exchanges\nProduct Support|/pages/product-support\nOrders & Shipping|/pages/orders-and-shipping\nContacts|/pages/contact"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

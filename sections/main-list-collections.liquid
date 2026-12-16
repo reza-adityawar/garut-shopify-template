@@ -1,0 +1,36 @@
+<section class="mm-container mm-section">
+  <h1 class="mm-section-head__title" style="margin-bottom:32px;">Collections</h1>
+  <div class="mm-comparison-grid">
+    {%- for collection in collections -%}
+      <article class="mm-product-card">
+        <div class="mm-product-card__media">
+          <a href="{{ collection.url }}">
+            {%- if collection.featured_image != blank -%}
+              <img class="mm-img-primary" src="{{ collection.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" width="800" height="1000" loading="lazy">
+            {%- elsif collection.products.first.featured_image != blank -%}
+              <img class="mm-img-primary" src="{{ collection.products.first.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" width="800" height="1000" loading="lazy">
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'mm-img-primary' }}
+            {%- endif -%}
+          </a>
+        </div>
+        <div class="mm-product-card__body">
+          <h2 class="mm-product-card__title" style="font-size:20px;">
+            <a href="{{ collection.url }}">{{ collection.title }}</a>
+          </h2>
+          <div class="mm-product-card__footer">
+            <span style="font-size:14px;color:var(--color-iron);">{{ collection.all_products_count }} items</span>
+            <a href="{{ collection.url }}" class="mm-btn mm-btn--outline">Shop now</a>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}

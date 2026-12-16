@@ -1,0 +1,118 @@
+<section
+  class="mm-prefooter"
+  style="background-color: {{ section.settings.bg_color | default: '#f2f2f2' }};"
+  data-reveal
+>
+  <div class="mm-container mm-prefooter__grid">
+    <div class="mm-prefooter__copy">
+      <h2 class="mm-prefooter__title">
+        {{ section.settings.heading | default: 'Get 15% off your order today.' | escape }}
+      </h2>
+      <p class="mm-prefooter__desc">
+        {{ section.settings.description | default: 'Subscribe and unlock a discount when you make your first purchase.' | escape }}
+      </p>
+
+      {%- form 'customer', id: 'mm-prefooter-newsletter', class: 'mm-prefooter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,prefooter-15">
+        {%- if form.posted_successfully? -%}
+          <p class="mm-form-status">{{ 'general.newsletter.success' | t }}</p>
+        {%- else -%}
+          <label for="mm-prefooter-email" class="sr-only">Email</label>
+          <input
+            id="mm-prefooter-email"
+            type="email"
+            name="contact[email]"
+            class="mm-input"
+            placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+            required
+          >
+          <button type="submit" class="mm-btn mm-btn--primary">
+            {{ section.settings.button_label | default: 'Join now' | escape }}
+          </button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <div class="mm-prefooter__media">
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1200 }}"
+          alt="{{ section.settings.heading | escape }}"
+          width="1200"
+          height="600"
+          loading="lazy"
+        >
+      {%- elsif section.settings.image_asset != blank -%}
+        <img
+          src="{{ section.settings.image_asset | asset_url }}"
+          alt="{{ section.settings.heading | escape }}"
+          width="1200"
+          height="364"
+          loading="lazy"
+        >
+      {%- elsif section.settings.fallback_image_url != blank -%}
+        <img
+          src="{{ section.settings.fallback_image_url }}"
+          alt="{{ section.settings.heading | escape }}"
+          width="1200"
+          height="600"
+          loading="lazy"
+        >
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Pre-Footer",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Band background color",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Get 15% off your order today."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Subtext",
+      "default": "Subscribe and unlock a discount when you make your first purchase."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Join now"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right editorial image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme asset image filename (optional)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_image_url",
+      "label": "Fallback image URL (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Pre-Footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "header-group": {
+      "name": "Header"
+    },
+    "footer-group": {
+      "name": "Footer"
+    }
+  },
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "open_menu": "Open shop menu",
+      "open_search": "Open search",
+      "open_cart": "Open cart",
+      "wishlist_add": "Save to wishlist",
+      "wishlist_remove": "Remove from wishlist"
+    },
+    "search": {
+      "placeholder": "Search planners, notebooks, accessories...",
+      "submit": "Search",
+      "no_results": "No products found matching your search.",
+      "popular_links": "Popular searches",
+      "results_count": "{{ count }} results"
+    },
+    "newsletter": {
+      "email_placeholder": "Type your email",
+      "button_label": "Join now",
+      "success": "Thank you for subscribing! Use code MISHMASH15 for 15% off."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add",
+      "add_to_cart_full": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "from_price": "From {{ price }}",
+      "view_product": "Shop now"
+    }
+  },
+  "collections": {
+    "general": {
+      "all_products": "Shop all",
+      "empty": "No products found in this collection.",
+      "sort_by": "Sort by",
+      "items_count": "{{ count }} items"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "empty": "Your bag is currently empty.",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "remove": "Remove",
+      "free_shipping_remaining": "Add {{ amount }} more for free EU shipping",
+      "free_shipping_unlocked": "Free shipping unlocked"
+    }
+  }
+}

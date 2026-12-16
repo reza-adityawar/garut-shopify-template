@@ -1,0 +1,131 @@
+{%- comment -%}
+  Product Card — Strict design.md specification:
+  White surface (#ffffff), 12px radius, 24px padding, top photo,
+  top-left pill amber discount badge (#f9cb86, 9999px radius),
+  top-right stroke-only 1.5px wishlist heart,
+  Circular 16px weight 500 title, 14px price + #a1a1a1 strikethrough,
+  white outlined 'Add' button (1px #e3e3e3, 4px radius) bottom-right.
+{%- endcomment -%}
+
+{%- assign first_variant = product.selected_or_first_available_variant -%}
+{%- assign discount_pct = 0 -%}
+{%- if product.compare_at_price > product.price -%}
+  {%- assign diff = product.compare_at_price | minus: product.price -%}
+  {%- assign discount_pct = diff | times: 100 | divided_by: product.compare_at_price -%}
+{%- endif -%}
+
+<article class="mm-product-card" data-reveal>
+  <div class="mm-product-card__media">
+    {%- if discount_pct > 0 -%}
+      <span class="mm-pill-badge mm-product-card__badge">{{ discount_pct }}%</span>
+    {%- elsif badge_label != blank -%}
+      <span class="mm-pill-badge mm-product-card__badge">{{ badge_label }}</span>
+    {%- endif -%}
+
+    <button
+      type="button"
+      class="mm-wishlist-btn"
+      aria-label="{{ 'general.accessibility.wishlist_add' | t }}"
+      aria-pressed="false"
+      data-wishlist-toggle="{{ product.handle | default: fallback_handle }}"
+    >
+      {% render 'icon', name: 'heart' %}
+    </button>
+
+    <a href="{{ product.url | default: fallback_url | default: '#' }}" aria-label="{{ product.title | default: fallback_title | escape }}">
+      {%- if product.featured_image != blank -%}
+        <img
+          class="mm-img-primary"
+          src="{{ product.featured_image | image_url: width: 720 }}"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="720"
+          height="900"
+        >
+        {%- if product.images[1] != blank -%}
+          <img
+            class="mm-img-secondary"
+            src="{{ product.images[1] | image_url: width: 720 }}"
+            alt="{{ product.images[1].alt | default: product.title | escape }}"
+            loading="lazy"
+            width="720"
+            height="900"
+          >
+        {%- endif -%}
+      {%- elsif fallback_image != blank -%}
+        <img
+          class="mm-img-primary"
+          src="{{ fallback_image }}"
+          alt="{{ fallback_title | escape }}"
+          width="720"
+          height="900"
+          loading="lazy"
+        >
+        {%- if fallback_image_2 != blank -%}
+          <img
+            class="mm-img-secondary"
+            src="{{ fallback_image_2 }}"
+            alt="{{ fallback_title | escape }}"
+            width="720"
+            height="900"
+            loading="lazy"
+          >
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'mm-img-primary' }}
+      {%- endif -%}
+    </a>
+  </div>
+
+  <div class="mm-product-card__body">
+    <div>
+      <h3 class="mm-product-card__title">
+        <a href="{{ product.url | default: fallback_url | default: '#' }}">
+          {{ product.title | default: fallback_title }}
+        </a>
+      </h3>
+      {%- if subtitle != blank -%}
+        <p class="mm-product-card__subtitle">{{ subtitle }}</p>
+      {%- elsif product.metafields.custom.subtitle != blank -%}
+        <p class="mm-product-card__subtitle">{{ product.metafields.custom.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="mm-product-card__footer">
+      <div class="mm-price">
+        {%- if product != blank -%}
+          <span>{{ product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="mm-price__compare">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+        {%- else -%}
+          <span>{{ fallback_price }}</span>
+          {%- if fallback_compare_price != blank -%}
+            <span class="mm-price__compare">{{ fallback_compare_price }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if product != blank -%}
+        {%- if first_variant.available -%}
+          <button
+            type="button"
+            class="mm-btn mm-btn--outline"
+            data-add-to-cart
+            data-variant-id="{{ first_variant.id }}"
+          >
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        {%- else -%}
+          <span class="mm-btn mm-btn--outline" aria-disabled="true">
+            {{ 'products.product.sold_out' | t }}
+          </span>
+        {%- endif -%}
+      {%- else -%}
+        <a href="{{ fallback_url | default: '/collections/all' }}" class="mm-btn mm-btn--outline">
+          {{ 'products.product.add_to_cart' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

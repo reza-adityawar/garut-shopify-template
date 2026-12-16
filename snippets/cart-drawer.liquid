@@ -1,0 +1,91 @@
+<aside
+  id="mm-cart-drawer"
+  class="mm-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mm-cart-drawer-title"
+>
+  <div class="mm-drawer__header">
+    <h2 id="mm-cart-drawer-title" class="mm-drawer__title">
+      {{ 'cart.general.title' | t }} (<span data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>)
+    </h2>
+    <button type="button" class="mm-icon-btn" aria-label="{{ 'general.accessibility.close' | t }}" data-close-overlay>
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  {%- assign threshold_cents = settings.free_shipping_threshold | default: 100 | times: 100 -%}
+  {%- if threshold_cents > 0 -%}
+    {%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+  {%- else -%}
+    {%- assign pct = 100 -%}
+  {%- endif -%}
+  {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+
+  <div class="mm-drawer__progress">
+    <div id="mm-cart-progress-text">
+      {%- if cart.total_price >= threshold_cents -%}
+        {{ 'cart.general.free_shipping_unlocked' | t }}
+      {%- else -%}
+        {%- assign diff = threshold_cents | minus: cart.total_price | money -%}
+        {{ 'cart.general.free_shipping_remaining' | t: amount: diff }}
+      {%- endif -%}
+    </div>
+    <div class="mm-progress-bar">
+      <div id="mm-cart-progress-fill" class="mm-progress-bar__fill" style="width: {{ pct }}%;"></div>
+    </div>
+    {%- if settings.show_quantity_deals -%}
+      <p id="mm-cart-deal-text" style="margin:8px 0 0;font-size:12px;color:var(--color-iron);">
+        Buy 3 items to get 5% off · 5 for 10% · 10+ for 15%
+      </p>
+    {%- endif -%}
+  </div>
+
+  <div id="mm-cart-items" class="mm-drawer__body">
+    {%- if cart.empty? -%}
+      <p style="color:var(--color-iron);margin:0;">{{ 'cart.general.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="mm-btn mm-btn--primary" style="margin-top:20px;">
+        {{ 'cart.general.continue_shopping' | t }}
+      </a>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="mm-cart-item">
+          {%- if item.image -%}
+            <img class="mm-cart-item__img" src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="72" height="88" loading="lazy">
+          {%- endif -%}
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <a href="{{ item.url }}" style="font-weight:500;font-size:15px;">{{ item.product.title }}</a>
+              <span style="font-size:14px;">{{ item.final_line_price | money }}</span>
+            </div>
+            {%- unless item.product.has_only_default_variant -%}
+              <p style="margin:4px 0 0;font-size:13px;color:var(--color-iron);">{{ item.variant.title }}</p>
+            {%- endunless -%}
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
+              <div class="mm-cart-qty">
+                <button type="button" aria-label="Decrease quantity" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | minus: 1 }}">−</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" aria-label="Increase quantity" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | plus: 1 }}">+</button>
+              </div>
+              <button type="button" class="mm-btn--nav" style="font-size:12px;color:var(--color-iron);" data-cart-change data-line="{{ forloop.index }}" data-quantity="0">
+                {{ 'cart.general.remove' | t }}
+              </button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <div class="mm-drawer__footer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <span style="font-size:14px;color:var(--color-iron);">{{ 'cart.general.subtotal' | t }}</span>
+      <strong id="mm-cart-subtotal" style="font-size:18px;font-weight:600;">{{ cart.total_price | money }}</strong>
+    </div>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="mm-btn mm-btn--primary" style="width:100%;">
+        {{ 'cart.general.checkout' | t }}
+      </button>
+    </form>
+  </div>
+</aside>

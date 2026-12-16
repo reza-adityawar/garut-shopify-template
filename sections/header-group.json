@@ -1,0 +1,66 @@
+{
+  "name": "t:sections.header-group.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "item_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Subscribe and save 15%"
+          }
+        },
+        "item_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping in EU over €100"
+          }
+        },
+        "item_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Save more on quantity deals"
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3"],
+      "settings": {
+        "sticky": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "card_1": {
+          "type": "featured_card",
+          "settings": {
+            "title": "2027 Planner",
+            "subtitle": "Dusty Pink · Midnight Blue · Olive"
+          }
+        },
+        "card_2": {
+          "type": "featured_card",
+          "settings": {
+            "title": "Log Collection",
+            "subtitle": "Modular & Refillable"
+          }
+        },
+        "card_3": {
+          "type": "featured_card",
+          "settings": {
+            "title": "Naked Notebook",
+            "subtitle": "Opens 180° flat"
+          }
+        }
+      },
+      "block_order": ["card_1", "card_2", "card_3"],
+      "settings": {
+        "show_search": true,
+        "show_wishlist": true,
+        "show_account": true
+      }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

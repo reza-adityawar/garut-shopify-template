@@ -1,0 +1,114 @@
+<section class="mm-container mm-section">
+  <div class="mm-pdp-grid">
+    <div class="mm-pdp-gallery">
+      {%- for media in product.media -%}
+        <div class="mm-pdp-gallery__item">
+          <img
+            src="{{ media | image_url: width: 1200 }}"
+            alt="{{ media.alt | default: product.title | escape }}"
+            width="1200"
+            height="1500"
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+          >
+        </div>
+      {%- else -%}
+        <div class="mm-pdp-gallery__item">
+          {{ 'product-1' | placeholder_svg_tag }}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div>
+      {%- assign current_variant = product.selected_or_first_available_variant -%}
+      {%- if product.compare_at_price > product.price -%}
+        {%- assign diff = product.compare_at_price | minus: product.price -%}
+        {%- assign pct = diff | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="mm-pill-badge" style="margin-bottom:12px;">{{ pct }}% OFF</span>
+      {%- endif -%}
+
+      <h1 style="margin:0;font-size:38px;font-weight:500;line-height:1.12;">{{ product.title }}</h1>
+
+      <div class="mm-price" style="margin-top:12px;font-size:18px;">
+        <span>{{ current_variant.price | money }}</span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="mm-price__compare">{{ current_variant.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if product.description != blank -%}
+        <div style="margin-top:20px;font-size:16px;line-height:1.45;color:rgba(23,23,23,0.8);">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {%- form 'product', product, style: 'margin-top:24px;' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" id="mm-pdp-variant-id">
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div style="margin-bottom:16px;">
+              <label for="Option-{{ forloop.index }}" style="display:block;font-size:14px;font-weight:600;margin-bottom:8px;">
+                {{ option.name }}
+              </label>
+              <select
+                id="Option-{{ forloop.index }}"
+                class="mm-input"
+                onchange="document.getElementById('mm-pdp-variant-id').value=this.options[this.selectedIndex].dataset.variantId || '{{ current_variant.id }}'"
+              >
+                {%- for value in option.values -%}
+                  <option
+                    value="{{ value | escape }}"
+                    data-variant-id="{{ value.variant.id }}"
+                    {% if option.selected_value == value %}selected{% endif %}
+                  >
+                    {{ value }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <button
+          type="button"
+          class="mm-btn mm-btn--primary"
+          style="width:100%;"
+          data-add-to-cart
+          data-variant-id="{{ current_variant.id }}"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            {{ 'products.product.add_to_cart_full' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      {%- if settings.show_quantity_deals -%}
+        <div class="mm-pdp-tiers">
+          <strong>Save more on quantity deals</strong>
+          <span>Buy 3 items to get 5% off</span>
+          <span>Buy 5 items to get 10% off</span>
+          <span>Buy 10 or more for 15% off</span>
+        </div>
+      {%- endif -%}
+
+      <div class="mm-pdp-sidebar-card">
+        <h3 style="margin:0 0 12px;font-size:16px;font-weight:600;">Product details</h3>
+        <ul class="mm-product-card__specs" style="margin:0;padding:0;border:0;">
+          <li>{% render 'icon', name: 'open-flat' %}<span>Opens 180º flat</span></li>
+          <li>{% render 'icon', name: 'weight' %}<span>100–200 gsm European FSC paper</span></li>
+          <li>{% render 'icon', name: 'pages' %}<span>Crafted locally in Portugal</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "settings": []
+}
+{% endschema %}

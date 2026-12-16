@@ -1,0 +1,90 @@
+<section class="mm-container mm-section">
+  <div class="mm-section-head">
+    <div>
+      <h1 class="mm-section-head__title">{{ collection.title | default: 'Shop all' }}</h1>
+      {%- if collection.description != blank -%}
+        <p style="margin:10px 0 0;color:var(--color-iron);max-width:640px;">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+    <span style="font-size:14px;color:var(--color-iron);">
+      {{ 'collections.general.items_count' | t: count: collection.products_count }}
+    </span>
+  </div>
+
+  <div class="mm-collection-bar">
+    <div class="mm-filter-pills">
+      <a href="{{ routes.all_products_collection_url }}" class="mm-filter-pill {% if collection.handle == 'all' %}is-active{% endif %}">All</a>
+      {%- for col in collections limit: 6 -%}
+        {%- unless col.handle == 'all' -%}
+          <a href="{{ col.url }}" class="mm-filter-pill {% if collection.handle == col.handle %}is-active{% endif %}">
+            {{ col.title }}
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+
+    <div>
+      <label for="mm-sort-select" class="sr-only">{{ 'collections.general.sort_by' | t }}</label>
+      <select
+        id="mm-sort-select"
+        class="mm-input"
+        style="width:auto;padding:10px 14px;font-size:14px;"
+        onchange="window.location.search='sort_by='+this.value"
+      >
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+            {{ option.name }}
+          </option>
+        {%- endfor -%}
+      </select>
+    </div>
+  </div>
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- if collection.products.size > 0 -%}
+      <div class="mm-product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav aria-label="Pagination" style="margin-top:48px;display:flex;justify-content:center;gap:8px;">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="mm-btn mm-btn--outline">Previous</a>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}" class="mm-btn mm-btn--outline">{{ part.title }}</a>
+            {%- else -%}
+              <span class="mm-btn mm-btn--primary">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="mm-btn mm-btn--outline">Next</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p style="color:var(--color-iron);">{{ 'collections.general.empty' | t }}</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    }
+  ]
+}
+{% endschema %}

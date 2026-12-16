@@ -1,0 +1,244 @@
+<section class="mm-container mm-section" data-reveal>
+  <div class="mm-section-head">
+    <h2 class="mm-section-head__title">{{ section.settings.heading | default: 'Which notebook are you?' | escape }}</h2>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: '/collections/notebooks' }}" class="mm-btn mm-btn--primary">
+        {{ section.settings.cta_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="mm-comparison-grid">
+    {%- for block in section.blocks -%}
+      {%- assign prod = block.settings.product -%}
+      {%- assign first_variant = prod.selected_or_first_available_variant -%}
+
+      <article class="mm-product-card" data-reveal {{ block.shopify_attributes }}>
+        <div class="mm-product-card__media">
+          {%- if block.settings.badge_label != blank -%}
+            <span class="mm-pill-badge mm-product-card__badge">{{ block.settings.badge_label | escape }}</span>
+          {%- endif -%}
+
+          <button
+            type="button"
+            class="mm-wishlist-btn"
+            aria-label="{{ 'general.accessibility.wishlist_add' | t }}"
+            aria-pressed="false"
+            data-wishlist-toggle="{{ prod.handle | default: block.settings.title | handleize }}"
+          >
+            {% render 'icon', name: 'heart' %}
+          </button>
+
+          <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}">
+            {%- if prod.featured_image != blank -%}
+              <img class="mm-img-primary" src="{{ prod.featured_image | image_url: width: 800 }}" alt="{{ prod.title | escape }}" width="800" height="1000" loading="lazy">
+              {%- if prod.images[1] != blank -%}
+                <img class="mm-img-secondary" src="{{ prod.images[1] | image_url: width: 800 }}" alt="{{ prod.title | escape }}" width="800" height="1000" loading="lazy">
+              {%- endif -%}
+            {%- elsif block.settings.image != blank -%}
+              <img class="mm-img-primary" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="800" height="1000" loading="lazy">
+              {%- if block.settings.image_2 != blank -%}
+                <img class="mm-img-secondary" src="{{ block.settings.image_2 | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="800" height="1000" loading="lazy">
+              {%- endif -%}
+            {%- elsif block.settings.fallback_image_url != blank -%}
+              <img class="mm-img-primary" src="{{ block.settings.fallback_image_url }}" alt="{{ block.settings.title | escape }}" width="800" height="1000" loading="lazy">
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'mm-img-primary' }}
+            {%- endif -%}
+          </a>
+        </div>
+
+        <div class="mm-product-card__body">
+          <div>
+            <h3 class="mm-product-card__title" style="font-size:20px;">
+              <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}">
+                {{ prod.title | default: block.settings.title | escape }}
+              </a>
+            </h3>
+            <p class="mm-product-card__subtitle">{{ block.settings.subtitle | escape }}</p>
+
+            <ul class="mm-product-card__specs">
+              {%- if block.settings.spec_1 != blank -%}
+                <li>{% render 'icon', name: 'open-flat' %}<span>{{ block.settings.spec_1 | escape }}</span></li>
+              {%- endif -%}
+              {%- if block.settings.spec_2 != blank -%}
+                <li>{% render 'icon', name: 'weight' %}<span>{{ block.settings.spec_2 | escape }}</span></li>
+              {%- endif -%}
+              {%- if block.settings.spec_3 != blank -%}
+                <li>{% render 'icon', name: 'pages' %}<span>{{ block.settings.spec_3 | escape }}</span></li>
+              {%- endif -%}
+            </ul>
+          </div>
+
+          <div class="mm-product-card__footer" style="margin-top:16px;">
+            <div class="mm-price">
+              {%- if prod != blank -%}
+                <span>{{ prod.price | money }}</span>
+                {%- if prod.compare_at_price > prod.price -%}
+                  <span class="mm-price__compare">{{ prod.compare_at_price | money }}</span>
+                {%- endif -%}
+              {%- else -%}
+                <span>{{ block.settings.price_label | default: '€14.00' | escape }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if prod != blank and first_variant.available -%}
+              <button
+                type="button"
+                class="mm-btn mm-btn--outline"
+                data-add-to-cart
+                data-variant-id="{{ first_variant.id }}"
+              >
+                {{ 'products.product.add_to_cart' | t }}
+              </button>
+            {%- else -%}
+              <a href="{{ prod.url | default: block.settings.link | default: '/collections/notebooks' }}" class="mm-btn mm-btn--outline">
+                {{ 'products.product.view_product' | t }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Notebook Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Which notebook are you?"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Header button label",
+      "default": "Shop notebooks"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Header button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "notebook_card",
+      "name": "Notebook card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked Shopify product (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Primary image (if no product linked)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Hover image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Fallback image URL (optional)"
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Optional amber pill badge (e.g. New, 30%)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Naked"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "No-WiFi required."
+        },
+        {
+          "type": "text",
+          "id": "spec_1",
+          "label": "Spec 1",
+          "default": "Opens 180º flat"
+        },
+        {
+          "type": "text",
+          "id": "spec_2",
+          "label": "Spec 2",
+          "default": "100 gsm paper"
+        },
+        {
+          "type": "text",
+          "id": "spec_3",
+          "label": "Spec 3",
+          "default": "Up to 320 pages"
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Fallback price",
+          "default": "From €14.00"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Fallback link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Notebook Comparison",
+      "blocks": [
+        {
+          "type": "notebook_card",
+          "settings": {
+            "title": "Naked",
+            "subtitle": "No-WiFi required.",
+            "spec_1": "Opens 180º flat",
+            "spec_2": "100 gsm paper",
+            "spec_3": "Up to 320 pages",
+            "price_label": "From €14.00"
+          }
+        },
+        {
+          "type": "notebook_card",
+          "settings": {
+            "title": "Tabbed",
+            "subtitle": "Multitasking marvel.",
+            "spec_1": "Opens flat",
+            "spec_2": "100 gsm paper",
+            "spec_3": "160 pages",
+            "price_label": "From €16.00"
+          }
+        },
+        {
+          "type": "notebook_card",
+          "settings": {
+            "title": "Log Refill",
+            "subtitle": "Build it your way.",
+            "spec_1": "Up to 4 Refills",
+            "spec_2": "100-200 gsm paper",
+            "spec_3": "Up to 80 pages",
+            "price_label": "From €8.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

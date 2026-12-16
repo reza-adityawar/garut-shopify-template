@@ -1,0 +1,393 @@
+<section class="mm-container">
+  <div class="mm-showcase-grid">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'hero_banner' -%}
+          <div
+            class="mm-showcase-item mm-showcase-item--hero"
+            style="background-color: {{ block.settings.bg_color | default: '#ffffff' }};"
+            data-reveal
+            {{ block.shopify_attributes }}
+          >
+            <div class="mm-showcase-item__bg">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1800 }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.cta_label | escape }}"
+                  width="1800"
+                  height="864"
+                  style="object-position: center;"
+                  loading="eager"
+                >
+              {%- elsif block.settings.image_asset != blank -%}
+                <img
+                  src="{{ block.settings.image_asset | asset_url }}"
+                  alt="{{ block.settings.cta_label | escape }}"
+                  width="1800"
+                  height="864"
+                  style="object-position: center;"
+                  loading="eager"
+                >
+              {%- elsif block.settings.fallback_image_url != blank -%}
+                <img
+                  src="{{ block.settings.fallback_image_url }}"
+                  alt="{{ block.settings.cta_label | escape }}"
+                  width="1800"
+                  height="776"
+                  loading="eager"
+                >
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+
+            <div class="mm-showcase-item__content">
+              <div class="mm-showcase-item__top"></div>
+              <div class="mm-showcase-item__bottom">
+                {%- if block.settings.cta_label != blank -%}
+                  <a
+                    href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+                    class="mm-btn mm-btn--primary"
+                  >
+                    {{ block.settings.cta_label | escape }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+
+        {%- when 'category_card' -%}
+          <div
+            class="mm-showcase-item"
+            style="background-color: {{ block.settings.bg_color | default: '#f2f2f2' }};"
+            data-reveal
+            {{ block.shopify_attributes }}
+          >
+            <div class="mm-showcase-item__bg">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1200 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="1200"
+                  height="1600"
+                  loading="lazy"
+                >
+              {%- elsif block.settings.image_asset != blank -%}
+                <img
+                  src="{{ block.settings.image_asset | asset_url }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                >
+              {%- elsif block.settings.fallback_image_url != blank -%}
+                <img
+                  src="{{ block.settings.fallback_image_url }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="1200"
+                  height="1600"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+
+            <div class="mm-showcase-item__content">
+              <div class="mm-showcase-item__top">
+                {%- if block.settings.badge_label != blank -%}
+                  {%- assign badge_color = block.settings.badge_color | default: '#f9cb86' -%}
+                  <div class="mm-shape-badge">
+                    {% render 'icon', name: 'shape-cloud', color: badge_color %}
+                    <span class="mm-shape-badge__label">{{ block.settings.badge_label | escape }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="mm-showcase-item__bottom">
+                {%- if block.settings.title != blank -%}
+                  <h2 class="mm-showcase-item__title">{{ block.settings.title | escape }}</h2>
+                {%- endif -%}
+                {%- if block.settings.subtitle != blank -%}
+                  <p class="mm-showcase-item__subtitle">{{ block.settings.subtitle | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.price_label != blank -%}
+                  <p class="mm-showcase-item__price">{{ block.settings.price_label | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.cta_label != blank -%}
+                  <div class="mm-showcase-item__cta">
+                    <a
+                      href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+                      class="mm-btn mm-btn--{{ block.settings.button_style | default: 'ghost' }}"
+                    >
+                      {{ block.settings.cta_label | escape }}
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+
+        {%- when 'newsletter_card' -%}
+          <div
+            class="mm-showcase-item mm-showcase-item--newsletter"
+            style="background-color: {{ block.settings.bg_color | default: '#f4debb' }};"
+            data-reveal
+            {{ block.shopify_attributes }}
+          >
+            <div class="mm-showcase-item__bg">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="1000"
+                  height="1333"
+                  loading="lazy"
+                >
+              {%- elsif block.settings.fallback_image_url != blank -%}
+                <img
+                  src="{{ block.settings.fallback_image_url }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="1000"
+                  height="1333"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+
+            <div class="mm-showcase-item__content">
+              <div class="mm-showcase-item__top">
+                {%- if block.settings.badge_label != blank -%}
+                  <div class="mm-shape-badge">
+                    {% render 'icon', name: 'shape-circle', color: '#f9cb86' %}
+                    <span class="mm-shape-badge__label">{{ block.settings.badge_label | escape }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="mm-showcase-item__bottom">
+                <h2 class="mm-showcase-item__title" style="font-size:24px;line-height:1.15;">
+                  {{ block.settings.title | escape }}
+                </h2>
+                <p class="mm-showcase-item__desc">
+                  {{ block.settings.description | escape }}
+                </p>
+
+                {%- assign card_form_id = 'mm-card-newsletter-' | append: block.id -%}
+                {%- form 'customer', id: card_form_id, class: 'mm-showcase-item__form' -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter,homepage-card">
+                  {%- if form.posted_successfully? -%}
+                    <p class="mm-form-status">{{ 'general.newsletter.success' | t }}</p>
+                  {%- else -%}
+                    <label for="mm-card-email-{{ block.id }}" class="sr-only">Email</label>
+                    <input
+                      id="mm-card-email-{{ block.id }}"
+                      type="email"
+                      name="contact[email]"
+                      class="mm-input"
+                      placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+                      required
+                    >
+                    <button type="submit" class="mm-btn mm-btn--primary">
+                      {{ block.settings.cta_label | default: 'Join now' }}
+                    </button>
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+            </div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Showcase Grid",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "hero_banner",
+      "name": "Hero Banner",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Hero photography"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme asset image filename (optional)"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Fallback image URL (optional)"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "ghost", "label": "Ghost / Text" },
+            { "value": "primary", "label": "Primary Filled (Black)" }
+          ],
+          "default": "ghost"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        }
+      ]
+    },
+    {
+      "type": "category_card",
+      "name": "Category Editorial Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Editorial photography"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme asset image filename (optional)"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Fallback image URL (optional)"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Card surface color",
+          "default": "#dfded6"
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Top badge label (optional)"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge color",
+          "default": "#f9cb86"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Log Collection"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "New colors."
+        },
+        {
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label",
+          "default": "From €8.00"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "ghost", "label": "Ghost / Text" },
+            { "value": "primary", "label": "Primary Filled (Black)" }
+          ],
+          "default": "ghost"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        }
+      ]
+    },
+    {
+      "type": "newsletter_card",
+      "name": "Newsletter Accent Card",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Overlapping cutout image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Fallback image URL (optional)"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color (Buttercream)",
+          "default": "#f4debb"
+        },
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge text",
+          "default": "15%"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Headline",
+          "default": "Get 15% off your first order."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Subscribe and unlock a discount when you make your first purchase. It is that simple."
+        },
+        {
+          "type": "text",
+          "id": "claim_label",
+          "label": "Secondary trigger text",
+          "default": "Claim your exclusive offer"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Submit button label",
+          "default": "Join now"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Showcase Grid"
+    }
+  ]
+}
+{% endschema %}

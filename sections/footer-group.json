@@ -1,0 +1,44 @@
+{
+  "name": "t:sections.footer-group.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "col_product": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Product",
+            "fallback_links": "Shop|/collections/all\nPremium Paper|/pages/paper\nTesting Pens|/pages/pens\nPaper Layouts|/pages/layouts"
+          }
+        },
+        "col_business": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Business",
+            "fallback_links": "100% Custom|/pages/custom-notebooks\nPersonalization|/pages/personalization\nCustom Pens|/pages/custom-pens\nSample Shop|/collections/sample-shop"
+          }
+        },
+        "col_brand": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Brand",
+            "fallback_links": "About Us|/pages/about-us\nBlog|/blogs/journal\nBrand Assets|/pages/brand-assets\nNewsletter|/pages/newsletter\nRetailers|/pages/retailers"
+          }
+        },
+        "col_support": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Support",
+            "fallback_links": "Customer Support|/pages/customer-support\nReturns & Exchanges|/pages/returns-and-exchanges\nProduct Support|/pages/product-support\nOrders & Shipping|/pages/orders-and-shipping\nContacts|/pages/contact"
+          }
+        }
+      },
+      "block_order": ["col_product", "col_business", "col_brand", "col_support"],
+      "settings": {
+        "show_social": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,0 +1,44 @@
+{
+  "current": {
+    "color_ink": "#171717",
+    "color_paper_white": "#ffffff",
+    "color_bone": "#f2f2f2",
+    "color_ash": "#e3e3e3",
+    "color_graphite": "#a1a1a1",
+    "color_iron": "#858585",
+    "color_buttercream": "#f4debb",
+    "color_amber_tag": "#f9cb86",
+    "custom_font_family": "Circular",
+    "enable_cart_drawer": true,
+    "free_shipping_threshold": 100,
+    "show_quantity_deals": true,
+    "show_floating_chip": true,
+    "floating_chip_label": "Want 15% off?",
+    "discount_modal_title": "Get 15% off your first order.",
+    "discount_modal_subtitle": "Subscribe and unlock a discount when you make your first purchase. It is that simple.",
+    "discount_code": "MISHMASH15",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "sticky": true
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "show_search": true,
+          "show_wishlist": true,
+          "show_account": true
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "show_social": true
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}
